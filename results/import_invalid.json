@@ -1,0 +1,51 @@
+{
+  "accepted": [
+    "demo-001",
+    "demo-002"
+  ],
+  "duplicate": [],
+  "errors": [
+    {
+      "line": 2,
+      "code": "format_error",
+      "field": "$",
+      "message": "Повреждённый JSON: Expecting value: line 2 column 1 (char 11)"
+    },
+    {
+      "line": 3,
+      "code": "schema_error",
+      "field": "submitted_at",
+      "message": "Нужен ISO 8601 timestamp с зоной: Z или ±HH:MM"
+    },
+    {
+      "line": 4,
+      "code": "schema_error",
+      "field": "student_id",
+      "message": "Строка не должна быть пустой"
+    },
+    {
+      "line": 5,
+      "code": "schema_error",
+      "field": "unknown",
+      "message": "Неизвестное поле"
+    },
+    {
+      "line": 6,
+      "code": "conflict",
+      "field": "submission_id",
+      "message": "Идентификатор 'demo-001' уже принят с другим содержимым"
+    },
+    {
+      "line": 8,
+      "code": "schema_error",
+      "field": "code",
+      "message": "Ожидается строка"
+    },
+    {
+      "line": 9,
+      "code": "schema_error",
+      "field": "ai_declaration.description",
+      "message": "Строка не должна быть пустой"
+    }
+  ]
+}

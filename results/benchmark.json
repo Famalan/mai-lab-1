@@ -1,0 +1,41 @@
+{
+  "python": "3.12.14",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "iterations": 2000,
+  "repeats": 5,
+  "nonempty_lines_per_field": 100,
+  "recorded_timed_calls": 10100,
+  "measurements": {
+    "length_plain": {
+      "median_us_per_call": 12.969645438715816,
+      "samples_us_per_call": [
+        12.969645438715816,
+        12.938729487359524,
+        12.916145380586386,
+        13.01372959278524,
+        13.076958013698459
+      ]
+    },
+    "length_timed": {
+      "median_us_per_call": 13.420208590105176,
+      "samples_us_per_call": [
+        13.535687467083335,
+        13.420208590105176,
+        13.172853970900178,
+        13.368770945817232,
+        13.727082870900631
+      ]
+    },
+    "duplicate_intake": {
+      "median_us_per_call": 17.928770510479808,
+      "samples_us_per_call": [
+        17.928770510479808,
+        19.018541555851698,
+        18.238583579659462,
+        17.28641684167087,
+        17.00243749655783
+      ]
+    },
+    "timing_overhead_us": 0.45056315138936043
+  }
+}

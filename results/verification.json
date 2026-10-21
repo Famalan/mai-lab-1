@@ -1,0 +1,37 @@
+{
+  "checks": [
+    {
+      "file": "tests.txt",
+      "exit_code": 0
+    },
+    {
+      "file": "import_valid.json",
+      "exit_code": 0
+    },
+    {
+      "file": "import_invalid.json",
+      "exit_code": 1
+    },
+    {
+      "file": "analysis.json",
+      "exit_code": 0
+    },
+    {
+      "file": "plugin_analysis.json",
+      "exit_code": 0
+    },
+    {
+      "file": "defense.json",
+      "exit_code": 0
+    },
+    {
+      "file": "benchmark.json",
+      "exit_code": 0
+    },
+    {
+      "file": "installation.json",
+      "exit_code": 0
+    }
+  ],
+  "python_files_without_comments_or_docstrings": 24
+}

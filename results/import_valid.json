@@ -1,0 +1,10 @@
+{
+  "accepted": [
+    "demo-001",
+    "demo-002"
+  ],
+  "duplicate": [
+    "demo-001"
+  ],
+  "errors": []
+}

@@ -1,0 +1,55 @@
+{
+  "import": {
+    "accepted": [
+      "demo-001",
+      "demo-002"
+    ],
+    "duplicate": [
+      "demo-001"
+    ],
+    "errors": []
+  },
+  "registered_analyzers": [
+    "length",
+    "template",
+    "ai-declaration"
+  ],
+  "valid_declaration": {
+    "submission_id": "demo-002",
+    "analyzer_id": "ai-declaration",
+    "analyzer_version": "1.0.0",
+    "rubric_feedback": [
+      {
+        "criterion": "ai_declaration",
+        "message": "AI-декларация заполнена корректно.",
+        "score": null
+      }
+    ],
+    "evidence": [],
+    "similarity": null,
+    "score": null,
+    "metrics": {
+      "declaration_valid": 1
+    },
+    "schema_version": "1.0"
+  },
+  "defensive_check_without_intake": {
+    "submission_id": "demo-002",
+    "analyzer_id": "ai-declaration",
+    "analyzer_version": "1.0.0",
+    "rubric_feedback": [
+      {
+        "criterion": "ai_declaration",
+        "message": "При used=true требуется непустое описание применения AI.",
+        "score": null
+      }
+    ],
+    "evidence": [],
+    "similarity": null,
+    "score": null,
+    "metrics": {
+      "declaration_valid": 0
+    },
+    "schema_version": "1.0"
+  }
+}

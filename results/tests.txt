@@ -1,0 +1,50 @@
+test_analysis_uses_each_unique_submission_once (tests.test_cli.CliTests.test_analysis_uses_each_unique_submission_once) ... ok
+test_cli_continues_after_analyzer_error (tests.test_cli.CliTests.test_cli_continues_after_analyzer_error) ... ok
+test_conflict_and_bad_rows_are_visible (tests.test_cli.CliTests.test_conflict_and_bad_rows_are_visible) ... ok
+test_io_and_configuration_failures (tests.test_cli.CliTests.test_io_and_configuration_failures) ... ok
+test_unknown_analyzer_is_rejected_before_opening_source (tests.test_cli.CliTests.test_unknown_analyzer_is_rejected_before_opening_source) ... ok
+test_valid_import (tests.test_cli.CliTests.test_valid_import) ... ok
+test_analyzer_exception_is_domain_error_and_data_survives (tests.test_contracts.AnalyzerContractTests.test_analyzer_exception_is_domain_error_and_data_survives) ... ok
+test_common_contract_for_both_analyzers (tests.test_contracts.AnalyzerContractTests.test_common_contract_for_both_analyzers) ... ok
+test_crlf_preserves_line_indices (tests.test_contracts.AnalyzerContractTests.test_crlf_preserves_line_indices) ... ok
+test_empty_submission_and_empty_template (tests.test_contracts.AnalyzerContractTests.test_empty_submission_and_empty_template) ... ok
+test_evidence_validation_rejects_invalid_ranges_and_excerpts (tests.test_contracts.AnalyzerContractTests.test_evidence_validation_rejects_invalid_ranges_and_excerpts) ... ok
+test_length_counts_only_nonempty_lines (tests.test_contracts.AnalyzerContractTests.test_length_counts_only_nonempty_lines) ... ok
+test_report_validation_rejects_bad_schema_and_values (tests.test_contracts.AnalyzerContractTests.test_report_validation_rejects_bad_schema_and_values) ... ok
+test_service_rejects_invalid_analyzer_result (tests.test_contracts.AnalyzerContractTests.test_service_rejects_invalid_analyzer_result) ... ok
+test_service_uses_registered_factory_without_class_branching (tests.test_contracts.AnalyzerContractTests.test_service_uses_registered_factory_without_class_branching) ... ok
+test_template_original_line_numbers_and_exact_matching (tests.test_contracts.AnalyzerContractTests.test_template_original_line_numbers_and_exact_matching) ... ok
+test_unknown_submission_and_analyzer (tests.test_contracts.AnalyzerContractTests.test_unknown_submission_and_analyzer) ... ok
+test_bad_utf8_is_local_to_one_line (tests.test_contracts.SourceContractTests.test_bad_utf8_is_local_to_one_line) ... ok
+test_common_source_and_import_contract (tests.test_contracts.SourceContractTests.test_common_source_and_import_contract) ... ok
+test_common_source_closes_on_error_and_early_break (tests.test_contracts.SourceContractTests.test_common_source_closes_on_error_and_early_break) ... ok
+test_memory_source_snapshots_input (tests.test_contracts.SourceContractTests.test_memory_source_snapshots_input) ... ok
+test_same_analysis_pipeline_for_both_sources (tests.test_contracts.SourceContractTests.test_same_analysis_pipeline_for_both_sources) ... ok
+test_sources_require_context_manager (tests.test_contracts.SourceContractTests.test_sources_require_context_manager) ... ok
+test_configuration_errors (tests.test_extensions.ExtensionTests.test_configuration_errors) ... ok
+test_entry_point_loads_external_factory (tests.test_extensions.ExtensionTests.test_entry_point_loads_external_factory) ... ok
+test_plugin_load_failure (tests.test_extensions.ExtensionTests.test_plugin_load_failure) ... ok
+test_real_plugin_contract_including_defensive_invalid_declaration (tests.test_extensions.ExtensionTests.test_real_plugin_contract_including_defensive_invalid_declaration) ... ok
+test_timing_records_failed_calls (tests.test_extensions.ExtensionTests.test_timing_records_failed_calls) ... ok
+test_typed_timing_decorator_preserves_signature_metadata_and_result (tests.test_extensions.ExtensionTests.test_typed_timing_decorator_preserves_signature_metadata_and_result) ... ok
+test_ai_declaration_validation (tests.test_intake.IntakeTests.test_ai_declaration_validation) ... ok
+test_assignment_parser (tests.test_intake.IntakeTests.test_assignment_parser) ... ok
+test_bad_timestamps (tests.test_intake.IntakeTests.test_bad_timestamps) ... ok
+test_conflict_does_not_overwrite (tests.test_intake.IntakeTests.test_conflict_does_not_overwrite) ... ok
+test_damaged_json_and_utf8 (tests.test_intake.IntakeTests.test_damaged_json_and_utf8) ... ok
+test_duplicate_returns_original_instance (tests.test_intake.IntakeTests.test_duplicate_returns_original_instance) ... ok
+test_empty_identifiers (tests.test_intake.IntakeTests.test_empty_identifiers) ... ok
+test_hash_ignores_json_key_order_and_timezone_representation (tests.test_intake.IntakeTests.test_hash_ignores_json_key_order_and_timezone_representation) ... ok
+test_input_is_unchanged_and_result_is_frozen (tests.test_intake.IntakeTests.test_input_is_unchanged_and_result_is_frozen) ... ok
+test_lone_surrogate_is_schema_error (tests.test_intake.IntakeTests.test_lone_surrogate_is_schema_error) ... ok
+test_mixed_import_continues_with_line_numbers (tests.test_intake.IntakeTests.test_mixed_import_continues_with_line_numbers) ... ok
+test_new_version_uses_new_id (tests.test_intake.IntakeTests.test_new_version_uses_new_id) ... ok
+test_unknown_and_missing_fields (tests.test_intake.IntakeTests.test_unknown_and_missing_fields) ... ok
+test_unknown_assignment (tests.test_intake.IntakeTests.test_unknown_assignment) ... ok
+test_valid_mapping_and_json (tests.test_intake.IntakeTests.test_valid_mapping_and_json) ... ok
+test_wrong_types (tests.test_intake.IntakeTests.test_wrong_types) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 0.008s
+
+OK

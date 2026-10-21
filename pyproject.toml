@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "labschool-core"
+version = "1.0.0"
+description = "ЛР 1: приём работ и расширяемые анализаторы"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+labschool = "labschool.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,107 @@
+{
+  "accepted": [
+    "demo-001",
+    "demo-002"
+  ],
+  "duplicate": [
+    "demo-001"
+  ],
+  "errors": [],
+  "reports": [
+    {
+      "submission_id": "demo-001",
+      "analyzer_id": "length",
+      "analyzer_version": "1.0.0",
+      "rubric_feedback": [
+        {
+          "criterion": "length",
+          "message": "Непустые строки: текст - 2, код - 2. Подсчёт не является оценкой качества решения.",
+          "score": null
+        }
+      ],
+      "evidence": [],
+      "similarity": null,
+      "score": null,
+      "metrics": {
+        "text_nonempty_lines": 2,
+        "code_nonempty_lines": 2
+      },
+      "schema_version": "1.0"
+    },
+    {
+      "submission_id": "demo-001",
+      "analyzer_id": "template",
+      "analyzer_version": "1.0.0",
+      "rubric_feedback": [
+        {
+          "criterion": "template",
+          "message": "С шаблоном совпало 2 из 4 непустых строк. Это разрешённое совпадение, а не свидетельство плагиата.",
+          "score": null
+        }
+      ],
+      "evidence": [
+        {
+          "field": "text",
+          "start_line": 1,
+          "end_line": 1,
+          "excerpt": "Введение",
+          "message": "Точная строка разрешённого шаблона; совпадение разрешено."
+        },
+        {
+          "field": "code",
+          "start_line": 3,
+          "end_line": 3,
+          "excerpt": "def solve():",
+          "message": "Точная строка разрешённого шаблона; совпадение разрешено."
+        }
+      ],
+      "similarity": 0.5,
+      "score": null,
+      "metrics": {
+        "matched_lines": 2,
+        "nonempty_lines": 4
+      },
+      "schema_version": "1.0"
+    },
+    {
+      "submission_id": "demo-002",
+      "analyzer_id": "length",
+      "analyzer_version": "1.0.0",
+      "rubric_feedback": [
+        {
+          "criterion": "length",
+          "message": "Непустые строки: текст - 1, код - 1. Подсчёт не является оценкой качества решения.",
+          "score": null
+        }
+      ],
+      "evidence": [],
+      "similarity": null,
+      "score": null,
+      "metrics": {
+        "text_nonempty_lines": 1,
+        "code_nonempty_lines": 1
+      },
+      "schema_version": "1.0"
+    },
+    {
+      "submission_id": "demo-002",
+      "analyzer_id": "template",
+      "analyzer_version": "1.0.0",
+      "rubric_feedback": [
+        {
+          "criterion": "template",
+          "message": "С шаблоном совпало 0 из 2 непустых строк. Это разрешённое совпадение, а не свидетельство плагиата.",
+          "score": null
+        }
+      ],
+      "evidence": [],
+      "similarity": 0.0,
+      "score": null,
+      "metrics": {
+        "matched_lines": 0,
+        "nonempty_lines": 2
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}
