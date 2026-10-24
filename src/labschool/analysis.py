@@ -1,5 +1,5 @@
-from collections.abc import Mapping
 import math
+from collections.abc import Mapping
 from typing import NoReturn
 
 from .contracts import AnalysisContext, SubmissionLookup
@@ -8,20 +8,30 @@ from .models import AnalysisReport, Assignment, Evidence, RubricFeedback, Submis
 from .registry import AnalyzerRegistry
 
 
-def validate_report(report: object, submission: Submission, analyzer_id: str) -> AnalysisReport:
+def validate_report(
+    report: object, submission: Submission, analyzer_id: str
+) -> AnalysisReport:
     def fail(message: str) -> NoReturn:
         raise AnalysisError(analyzer_id, message)
 
     def fraction(value: object) -> bool:
-        return value is None or (type(value) in (int, float) and math.isfinite(value) and 0 <= value <= 1)
+        return value is None or (
+            type(value) in (int, float) and math.isfinite(value) and 0 <= value <= 1
+        )
 
     if not isinstance(report, AnalysisReport):
         fail("Результат должен быть AnalysisReport")
     if report.schema_version != "1.0":
         fail("Несовместимая версия схемы отчёта")
-    if report.submission_id != submission.submission_id or report.analyzer_id != analyzer_id:
+    if (
+        report.submission_id != submission.submission_id
+        or report.analyzer_id != analyzer_id
+    ):
         fail("Отчёт относится к другой сдаче или анализатору")
-    if not isinstance(report.analyzer_version, str) or not report.analyzer_version.strip():
+    if (
+        not isinstance(report.analyzer_version, str)
+        or not report.analyzer_version.strip()
+    ):
         fail("Отсутствует analyzer_version")
     if not fraction(report.score) or not fraction(report.similarity):
         fail("score и similarity должны быть null или числами в [0, 1]")
@@ -30,7 +40,10 @@ def validate_report(report: object, submission: Submission, analyzer_id: str) ->
     for feedback in report.rubric_feedback:
         if not isinstance(feedback, RubricFeedback):
             fail("Некорректный feedback")
-        if not all(isinstance(s, str) and s.strip() for s in (feedback.criterion, feedback.message)):
+        if not all(
+            isinstance(s, str) and s.strip()
+            for s in (feedback.criterion, feedback.message)
+        ):
             fail("Пояснение и критерий должны быть непустыми строками")
         if not fraction(feedback.score):
             fail("Некорректная оценка критерия")
@@ -40,10 +53,13 @@ def validate_report(report: object, submission: Submission, analyzer_id: str) ->
         if not isinstance(item, Evidence) or item.field not in ("text", "code"):
             fail("Некорректное поле evidence")
         lines = getattr(submission, item.field).splitlines()
-        if (type(item.start_line) is not int or type(item.end_line) is not int
-                or not 1 <= item.start_line <= item.end_line <= len(lines)):
+        if (
+            type(item.start_line) is not int
+            or type(item.end_line) is not int
+            or not 1 <= item.start_line <= item.end_line <= len(lines)
+        ):
             fail("Диапазон evidence выходит за пределы исходного содержимого")
-        if item.excerpt != "\n".join(lines[item.start_line - 1:item.end_line]):
+        if item.excerpt != "\n".join(lines[item.start_line - 1 : item.end_line]):
             fail("Текст evidence не совпадает с исходными строками")
         if not isinstance(item.message, str) or not item.message.strip():
             fail("Evidence требует пояснения")
@@ -54,15 +70,25 @@ def validate_report(report: object, submission: Submission, analyzer_id: str) ->
         if not isinstance(metric, tuple) or len(metric) != 2:
             fail("Некорректная метрика")
         key, value = metric
-        if not isinstance(key, str) or not key.strip() or key in names or type(value) is not int or value < 0:
+        if (
+            not isinstance(key, str)
+            or not key.strip()
+            or key in names
+            or type(value) is not int
+            or value < 0
+        ):
             fail("Метрики требуют уникальных имён и целых неотрицательных значений")
         names.add(key)
     return report
 
 
 class AnalysisService:
-    def __init__(self, registry: AnalyzerRegistry, submissions: SubmissionLookup,
-                 assignments: Mapping[str, Assignment]) -> None:
+    def __init__(
+        self,
+        registry: AnalyzerRegistry,
+        submissions: SubmissionLookup,
+        assignments: Mapping[str, Assignment],
+    ) -> None:
         self._registry = registry
         self._submissions = submissions
         self._assignments = dict(assignments)
@@ -77,8 +103,12 @@ class AnalysisService:
         analyzer = self._registry.create(analyzer_id)
         context = AnalysisContext(assignment, self._submissions)
         try:
-            return validate_report(analyzer.analyze(submission, context), submission, analyzer_id)
+            return validate_report(
+                analyzer.analyze(submission, context), submission, analyzer_id
+            )
         except AnalysisError:
             raise
         except Exception as exc:
-            raise AnalysisError(analyzer_id, f"Ошибка анализатора: {type(exc).__name__}: {exc}") from exc
+            raise AnalysisError(
+                analyzer_id, f"Ошибка анализатора: {type(exc).__name__}: {exc}"
+            ) from exc

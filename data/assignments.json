@@ -9,5 +9,14 @@
     ],
     "template_text": "Введение\n",
     "template_code": "def solve():\n"
+  },
+  {
+    "assignment_id": "assignment-01",
+    "title": "Сумма квадратов",
+    "requirements": [
+      "Наличие функции solve"
+    ],
+    "template_text": "",
+    "template_code": "from typing import Iterable\n"
   }
 ]

@@ -21,12 +21,17 @@ class ImportReport:
     errors: list[dict[str, object]] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, object]:
-        return {"accepted": self.accepted, "duplicate": self.duplicate, "errors": self.errors}
+        return {
+            "accepted": self.accepted,
+            "duplicate": self.duplicate,
+            "errors": self.errors,
+        }
 
 
 class IntakeService:
-    def __init__(self, repository: SubmissionRepository,
-                 assignments: Mapping[str, Assignment]) -> None:
+    def __init__(
+        self, repository: SubmissionRepository, assignments: Mapping[str, Assignment]
+    ) -> None:
         self.repository = repository
         self._assignments = dict(assignments)
 
@@ -45,6 +50,8 @@ class IntakeService:
             except DomainError as exc:
                 report.errors.append({"line": record.line, **exc.to_dict()})
                 continue
-            target = report.accepted if result.status == "accepted" else report.duplicate
+            target = (
+                report.accepted if result.status == "accepted" else report.duplicate
+            )
             target.append(result.submission.submission_id)
         return report

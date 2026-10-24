@@ -1,13 +1,14 @@
-from dataclasses import dataclass
-from datetime import datetime, timezone
-from hashlib import sha256
 import json
+from dataclasses import dataclass
+from hashlib import sha256
 
 
 @dataclass(frozen=True)
 class AIDeclaration:
     used: bool
-    description: str
+    tool: str | None
+    purpose: str | None
+    verified_by_student: bool
 
 
 @dataclass(frozen=True)
@@ -15,29 +16,27 @@ class Submission:
     submission_id: str
     student_id: str
     assignment_id: str
-    submitted_at: datetime
+    submitted_at: str
+    schema_version: int
+    template_id: str | None
     text: str
     code: str
     ai_declaration: AIDeclaration
 
     def to_dict(self) -> dict[str, object]:
-        return {
-            "submission_id": self.submission_id,
-            "student_id": self.student_id,
-            "assignment_id": self.assignment_id,
-            "submitted_at": self.submitted_at.astimezone(timezone.utc).isoformat(),
-            "text": self.text,
-            "code": self.code,
-            "ai_declaration": {
-                "used": self.ai_declaration.used,
-                "description": self.ai_declaration.description,
-            },
-        }
+        from dataclasses import asdict
+
+        return asdict(self)
 
     @property
     def content_hash(self) -> str:
-        canonical = json.dumps(self.to_dict(), sort_keys=True, ensure_ascii=False,
-                               separators=(",", ":"), allow_nan=False)
+        canonical = json.dumps(
+            self.to_dict(),
+            sort_keys=True,
+            ensure_ascii=False,
+            separators=(",", ":"),
+            allow_nan=False,
+        )
         return sha256(canonical.encode("utf-8")).hexdigest()
 
 

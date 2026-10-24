@@ -34,8 +34,9 @@ test_conflict_does_not_overwrite (tests.test_intake.IntakeTests.test_conflict_do
 test_damaged_json_and_utf8 (tests.test_intake.IntakeTests.test_damaged_json_and_utf8) ... ok
 test_duplicate_returns_original_instance (tests.test_intake.IntakeTests.test_duplicate_returns_original_instance) ... ok
 test_empty_identifiers (tests.test_intake.IntakeTests.test_empty_identifiers) ... ok
-test_hash_ignores_json_key_order_and_timezone_representation (tests.test_intake.IntakeTests.test_hash_ignores_json_key_order_and_timezone_representation) ... ok
+test_hash_ignores_json_key_order_but_preserves_timestamp (tests.test_intake.IntakeTests.test_hash_ignores_json_key_order_but_preserves_timestamp) ... ok
 test_input_is_unchanged_and_result_is_frozen (tests.test_intake.IntakeTests.test_input_is_unchanged_and_result_is_frozen) ... ok
+test_lecture_error_codes (tests.test_intake.IntakeTests.test_lecture_error_codes) ... ok
 test_lone_surrogate_is_schema_error (tests.test_intake.IntakeTests.test_lone_surrogate_is_schema_error) ... ok
 test_mixed_import_continues_with_line_numbers (tests.test_intake.IntakeTests.test_mixed_import_continues_with_line_numbers) ... ok
 test_new_version_uses_new_id (tests.test_intake.IntakeTests.test_new_version_uses_new_id) ... ok
@@ -43,8 +44,11 @@ test_unknown_and_missing_fields (tests.test_intake.IntakeTests.test_unknown_and_
 test_unknown_assignment (tests.test_intake.IntakeTests.test_unknown_assignment) ... ok
 test_valid_mapping_and_json (tests.test_intake.IntakeTests.test_valid_mapping_and_json) ... ok
 test_wrong_types (tests.test_intake.IntakeTests.test_wrong_types) ... ok
+test_extreme (tests.test_lecture.Lecture.test_extreme) ... ok
+test_fields (tests.test_lecture.Lecture.test_fields) ... ok
+test_lecture_imports (tests.test_lecture.Lecture.test_lecture_imports) ... ok
 
 ----------------------------------------------------------------------
-Ran 45 tests in 0.008s
+Ran 49 tests in 0.007s
 
 OK

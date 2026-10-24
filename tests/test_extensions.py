@@ -1,9 +1,9 @@
-from dataclasses import replace
 import importlib.util
 import inspect
+import unittest
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
-import unittest
 from unittest.mock import patch
 
 from labschool.analysis import validate_report
@@ -18,7 +18,10 @@ from tests.fixtures import assignments, submission
 
 
 def plugin_class():
-    path = Path(__file__).resolve().parents[1] / "examples/ai-declaration-plugin/src/ai_declaration_plugin/__init__.py"
+    path = (
+        Path(__file__).resolve().parents[1]
+        / "examples/ai-declaration-plugin/src/ai_declaration_plugin/__init__.py"
+    )
     spec = importlib.util.spec_from_file_location("defense_example", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -30,8 +33,11 @@ class ExtensionTests(unittest.TestCase):
         analyzer = plugin_class()()
         sample = parse_submission(submission())
         context = AnalysisContext(assignments()["lab-1"], InMemoryRepository())
-        for declaration, expected in ((AIDeclaration(False, ""), 1), (AIDeclaration(True, "AI helped"), 1),
-                                      (AIDeclaration(True, "  "), 0)):
+        for declaration, expected in (
+            (AIDeclaration(False, None, None, False), 1),
+            (AIDeclaration(True, "AI", "help", True), 1),
+            (AIDeclaration(True, "ai", "  ", False), 0),
+        ):
             with self.subTest(declaration=declaration):
                 model = replace(sample, ai_declaration=declaration)
                 report = analyzer.analyze(model, context)
@@ -56,20 +62,31 @@ class ExtensionTests(unittest.TestCase):
         with self.assertRaises(ConfigurationError):
             registry.create("bad")
         point = SimpleNamespace(name="length", load=lambda: object)
-        with patch("labschool.registry.entry_points", return_value=[point]), self.assertRaises(ConfigurationError):
+        with (
+            patch("labschool.registry.entry_points", return_value=[point]),
+            self.assertRaises(ConfigurationError),
+        ):
             registry.load_entry_points()
 
     def test_plugin_load_failure(self) -> None:
         def fail():
             raise ImportError("synthetic missing dependency")
+
         point = SimpleNamespace(name="broken", load=fail)
-        with patch("labschool.registry.entry_points", return_value=[point]), self.assertRaises(ConfigurationError):
+        with (
+            patch("labschool.registry.entry_points", return_value=[point]),
+            self.assertRaises(ConfigurationError),
+        ):
             AnalyzerRegistry().load_entry_points()
 
-    def test_typed_timing_decorator_preserves_signature_metadata_and_result(self) -> None:
+    def test_typed_timing_decorator_preserves_signature_metadata_and_result(
+        self,
+    ) -> None:
         events: list[tuple[str, float]] = []
+
         def add(a: int, b: int = 2) -> int:
             return a + b
+
         wrapped = timed(lambda name, seconds: events.append((name, seconds)))(add)
         self.assertEqual(wrapped(3, b=4), 7)
         self.assertEqual(wrapped.__name__, add.__name__)
@@ -81,9 +98,11 @@ class ExtensionTests(unittest.TestCase):
 
     def test_timing_records_failed_calls(self) -> None:
         events = []
+
         @timed(lambda name, seconds: events.append((name, seconds)))
         def fail() -> None:
             raise ValueError("expected")
+
         with self.assertRaises(ValueError):
             fail()
         self.assertEqual(len(events), 1)

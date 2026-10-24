@@ -1,5 +1,5 @@
-from dataclasses import replace
 import json
+from dataclasses import replace
 from pathlib import Path
 
 from labschool.analysis import AnalysisService, validate_report
@@ -22,13 +22,24 @@ def main() -> None:
     service = AnalysisService(registry, repository, assignments)
     valid = service.analyze("demo-002", "ai-declaration")
     sample = repository.get("demo-002")
-    invalid_model = replace(sample, ai_declaration=AIDeclaration(True, "  "))
+    invalid_model = replace(
+        sample, ai_declaration=AIDeclaration(True, "ai", "  ", False)
+    )
     context = AnalysisContext(assignments[sample.assignment_id], repository)
     invalid_report = registry.create("ai-declaration").analyze(invalid_model, context)
     validate_report(invalid_report, invalid_model, "ai-declaration")
-    print(json.dumps({"import": imported.to_dict(), "registered_analyzers": registry.names(),
-                      "valid_declaration": valid.to_dict(),
-                      "defensive_check_without_intake": invalid_report.to_dict()}, ensure_ascii=False, indent=2))
+    print(
+        json.dumps(
+            {
+                "import": imported.to_dict(),
+                "registered_analyzers": registry.names(),
+                "valid_declaration": valid.to_dict(),
+                "defensive_check_without_intake": invalid_report.to_dict(),
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

@@ -40,7 +40,7 @@
     "rubric_feedback": [
       {
         "criterion": "ai_declaration",
-        "message": "При used=true требуется непустое описание применения AI.",
+        "message": "При used=true нужны инструмент и цель.",
         "score": null
       }
     ],

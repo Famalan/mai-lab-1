@@ -1,13 +1,12 @@
-from contextlib import redirect_stdout
 import io
 import json
+import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest
 from unittest.mock import patch
 
 from labschool.cli import main
-from labschool.models import AnalysisReport, RubricFeedback
 from labschool.registry import default_registry
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,42 +20,78 @@ class CliTests(unittest.TestCase):
         return code, json.loads(output.getvalue())
 
     def test_valid_import(self) -> None:
-        code, report = self.call_cli("import", str(ROOT / "data/submissions.jsonl"),
-                                     "--assignments", str(ROOT / "data/assignments.json"))
+        code, report = self.call_cli(
+            "import",
+            str(ROOT / "data/submissions.jsonl"),
+            "--assignments",
+            str(ROOT / "data/assignments.json"),
+        )
         self.assertEqual(code, 0)
         self.assertEqual(report["accepted"], ["demo-001", "demo-002"])
         self.assertEqual(report["duplicate"], ["demo-001"])
         self.assertEqual(report["errors"], [])
 
     def test_conflict_and_bad_rows_are_visible(self) -> None:
-        code, report = self.call_cli("import", str(ROOT / "data/invalid_submissions.jsonl"),
-                                     "--assignments", str(ROOT / "data/assignments.json"))
+        code, report = self.call_cli(
+            "import",
+            str(ROOT / "data/invalid_submissions.jsonl"),
+            "--assignments",
+            str(ROOT / "data/assignments.json"),
+        )
         self.assertEqual(code, 1)
         self.assertEqual(report["accepted"], ["demo-001", "demo-002"])
         self.assertEqual(len(report["errors"]), 7)
-        self.assertIn({"line": 6, "code": "conflict", "field": "submission_id",
-                       "message": "Идентификатор 'demo-001' уже принят с другим содержимым"}, report["errors"])
+        self.assertIn(
+            {
+                "line": 6,
+                "code": "conflict",
+                "field": "submission_id",
+                "message": "Идентификатор 'demo-001' уже принят с другим содержимым",
+            },
+            report["errors"],
+        )
 
     def test_analysis_uses_each_unique_submission_once(self) -> None:
-        code, report = self.call_cli("analyze", str(ROOT / "data/submissions.jsonl"),
-                                     "--assignments", str(ROOT / "data/assignments.json"))
+        code, report = self.call_cli(
+            "analyze",
+            str(ROOT / "data/submissions.jsonl"),
+            "--assignments",
+            str(ROOT / "data/assignments.json"),
+        )
         self.assertEqual(code, 0)
         self.assertEqual(len(report["reports"]), 4)
-        first = next(r for r in report["reports"] if r["analyzer_id"] == "template" and r["submission_id"] == "demo-001")
+        first = next(
+            r
+            for r in report["reports"]
+            if r["analyzer_id"] == "template" and r["submission_id"] == "demo-001"
+        )
         self.assertEqual(first["similarity"], 0.5)
-        self.assertEqual([(e["field"], e["start_line"]) for e in first["evidence"]], [("text", 1), ("code", 3)])
+        self.assertEqual(
+            [(e["field"], e["start_line"]) for e in first["evidence"]],
+            [("text", 1), ("code", 3)],
+        )
 
     def test_unknown_analyzer_is_rejected_before_opening_source(self) -> None:
         with patch("labschool.cli.JsonlSource") as source:
-            code, report = self.call_cli("analyze", "missing.jsonl", "--assignments",
-                                         str(ROOT / "data/assignments.json"), "--analyzer", "unknown")
+            code, report = self.call_cli(
+                "analyze",
+                "missing.jsonl",
+                "--assignments",
+                str(ROOT / "data/assignments.json"),
+                "--analyzer",
+                "unknown",
+            )
         source.assert_not_called()
         self.assertEqual(code, 2)
         self.assertEqual(report["errors"][0]["code"], "configuration_error")
 
     def test_io_and_configuration_failures(self) -> None:
-        code, report = self.call_cli("import", "missing.jsonl", "--assignments",
-                                     str(ROOT / "data/assignments.json"))
+        code, report = self.call_cli(
+            "import",
+            "missing.jsonl",
+            "--assignments",
+            str(ROOT / "data/assignments.json"),
+        )
         self.assertEqual(code, 2)
         self.assertEqual(report["errors"][0]["code"], "io_error")
         with TemporaryDirectory() as directory:
@@ -64,17 +99,22 @@ class CliTests(unittest.TestCase):
             path.write_text("{broken")
             code, report = self.call_cli("import", "unused", "--assignments", str(path))
         self.assertEqual(code, 2)
-        self.assertEqual(report["errors"][0]["code"], "format_error")
+        self.assertEqual(report["errors"][0]["code"], "invalid_json")
 
     def test_cli_continues_after_analyzer_error(self) -> None:
         class Broken:
             def analyze(self, submission, context):
                 raise RuntimeError("expected failure")
+
         registry = default_registry()
         registry.register("broken", Broken)
         with patch("labschool.cli.default_registry", return_value=registry):
-            code, report = self.call_cli("analyze", str(ROOT / "data/submissions.jsonl"),
-                                         "--assignments", str(ROOT / "data/assignments.json"))
+            code, report = self.call_cli(
+                "analyze",
+                str(ROOT / "data/submissions.jsonl"),
+                "--assignments",
+                str(ROOT / "data/assignments.json"),
+            )
         self.assertEqual(code, 1)
         self.assertEqual(len(report["reports"]), 4)
         self.assertEqual(len(report["errors"]), 2)

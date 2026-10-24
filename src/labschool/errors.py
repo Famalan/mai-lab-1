@@ -11,7 +11,7 @@ class DomainError(Exception):
 
 class FormatError(DomainError):
     def __init__(self, message: str) -> None:
-        super().__init__("format_error", "$", message)
+        super().__init__("invalid_json", "json", message)
 
 
 class SchemaError(DomainError):
@@ -19,10 +19,19 @@ class SchemaError(DomainError):
         super().__init__("schema_error", field, message)
 
 
+class UnsupportedVersionError(SchemaError):
+    def __init__(self) -> None:
+        super().__init__("schema_version", "Поддерживается версия схемы 1")
+        self.code = "unsupported_version"
+
+
 class ConflictError(DomainError):
     def __init__(self, submission_id: str) -> None:
-        super().__init__("conflict", "submission_id",
-                         f"Идентификатор {submission_id!r} уже принят с другим содержимым")
+        super().__init__(
+            "conflict",
+            "submission_id",
+            f"Идентификатор {submission_id!r} уже принят с другим содержимым",
+        )
 
 
 class AnalysisError(DomainError):

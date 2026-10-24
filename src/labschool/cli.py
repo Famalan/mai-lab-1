@@ -2,17 +2,17 @@ import argparse
 import json
 from pathlib import Path
 
-from .errors import DomainError
 from .analysis import AnalysisService
+from .errors import DomainError
 from .intake import IntakeService
 from .parser import parse_assignments
-from .repository import InMemoryRepository
 from .registry import default_registry
+from .repository import InMemoryRepository
 from .sources import JsonlSource
 
 
 def _print(value: object) -> None:
-    print(json.dumps(value, ensure_ascii=False, indent=2))
+    print(json.dumps(value, ensure_ascii=True, indent=2))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -21,7 +21,9 @@ def main(argv: list[str] | None = None) -> int:
     importer = commands.add_parser("import", help="Принять JSONL-корпус")
     importer.add_argument("file", type=Path)
     importer.add_argument("--assignments", type=Path, required=True)
-    analyzer = commands.add_parser("analyze", help="Принять файл и запустить анализаторы")
+    analyzer = commands.add_parser(
+        "analyze", help="Принять файл и запустить анализаторы"
+    )
     analyzer.add_argument("file", type=Path)
     analyzer.add_argument("--assignments", type=Path, required=True)
     analyzer.add_argument("--analyzer", action="append", dest="analyzers")
@@ -46,9 +48,13 @@ def main(argv: list[str] | None = None) -> int:
             for submission in repository.all():
                 for name in selected:
                     try:
-                        reports.append(analysis.analyze(submission.submission_id, name).to_dict())
+                        reports.append(
+                            analysis.analyze(submission.submission_id, name).to_dict()
+                        )
                     except DomainError as exc:
-                        report.errors.append({"submission_id": submission.submission_id, **exc.to_dict()})
+                        report.errors.append(
+                            {"submission_id": submission.submission_id, **exc.to_dict()}
+                        )
             output["reports"] = reports
         _print(output)
         return 1 if report.errors else 0
@@ -56,6 +62,11 @@ def main(argv: list[str] | None = None) -> int:
         _print({"accepted": [], "duplicate": [], "errors": [exc.to_dict()]})
         return 2
     except OSError as exc:
-        _print({"accepted": [], "duplicate": [], "errors": [
-            {"code": "io_error", "field": "file", "message": str(exc)}]})
+        _print(
+            {
+                "accepted": [],
+                "duplicate": [],
+                "errors": [{"code": "io_error", "field": "file", "message": str(exc)}],
+            }
+        )
         return 2

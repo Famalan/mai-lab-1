@@ -1,0 +1,2 @@
+from labschool.repository import InMemoryRepository as InMemoryRepository
+from labschool.repository import SubmissionRepository as SubmissionRepository

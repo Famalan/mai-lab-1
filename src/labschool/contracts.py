@@ -16,4 +16,6 @@ class AnalysisContext:
 
 
 class Analyzer(Protocol):
-    def analyze(self, submission: Submission, context: AnalysisContext) -> AnalysisReport: ...
+    def analyze(
+        self, submission: Submission, context: AnalysisContext
+    ) -> AnalysisReport: ...
