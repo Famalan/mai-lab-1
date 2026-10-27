@@ -47,6 +47,79 @@ class Lecture(TestCase):
                 parse_submission(submission(submitted_at=stamp)).submitted_at, stamp
             )
 
+    def test_extensions(self) -> None:
+        from dataclasses import replace
+        from io import StringIO
+
+        from labschool.analysis import AnalysisService, validate_report
+        from labschool.analyzers import MissingExplanationAnalyzer, template_ranges
+        from labschool.contracts import AnalysisContext
+        from labschool.errors import AnalysisError
+        from labschool.registry import default_registry
+        from labschool.repository import InMemoryRepository
+        from labschool.sources import StringSource
+        from tests.fixtures import assignments
+
+        stream = StringIO("a\nb")
+        with StringSource(stream).open() as records:
+            self.assertEqual([x.line for x in records], [1, 2])
+        self.assertFalse(stream.closed)
+        stream.close()
+        for code, expected in [
+            ("a\nb", ((1, 2),)),
+            ("a\n b", ()),
+            ("\na\nb\na\nb", ((2, 3), (4, 5))),
+            ("", ()),
+        ]:
+            self.assertEqual(template_ranges(code, "a\nb"), expected)
+        registry = default_registry()
+        registry.register("explanation", MissingExplanationAnalyzer)
+        repo = InMemoryRepository()
+        s = parse_submission(submission(text=""))
+        repo.add(s)
+        ctx = AnalysisContext(assignments()["lab-1"], repo)
+        report = AnalysisService(registry, repo, assignments()).analyze(
+            s.submission_id, "explanation"
+        )
+        self.assertTrue(report.review_required)
+        self.assertIsNone(report.score)
+        for other in [
+            replace(ctx, config_version="2"),
+            replace(ctx, assignment=replace(ctx.assignment, template_code="x")),
+        ]:
+            self.assertNotEqual(report.config_hash, other.config_hash)
+            with self.assertRaises(AnalysisError):
+                validate_report(report, s, "explanation", other)
+
+    def test_two_line_evidence(self) -> None:
+        from dataclasses import replace
+
+        from labschool.analysis import validate_report
+        from labschool.analyzers import TemplateAnalyzer
+        from labschool.contracts import AnalysisContext
+        from labschool.repository import InMemoryRepository
+        from tests.fixtures import assignments
+
+        ctx = AnalysisContext(
+            replace(assignments()["lab-1"], template_code="a\nb", template_text=""),
+            InMemoryRepository(),
+        )
+        for code, spans in [
+            ("a\nb", [(1, 2)]),
+            ("a\n b", []),
+            ("\na\nb\na\nb", [(2, 3), (4, 5)]),
+            ("other", []),
+        ]:
+            s = parse_submission(submission(code=code))
+            report = TemplateAnalyzer().analyze(s, ctx)
+            validate_report(report, s, "template", ctx)
+            self.assertEqual(
+                [(e.start_line, e.end_line) for e in report.evidence], spans
+            )
+            self.assertTrue(
+                all(e.excerpt == "a\nb" and e.field == "code" for e in report.evidence)
+            )
+
     def test_lecture_imports(self) -> None:
         from school_lab.hashing import submission_hash
         from school_lab.models import Submission

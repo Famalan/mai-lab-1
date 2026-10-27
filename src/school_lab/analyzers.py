@@ -1,2 +1,4 @@
 from labschool.analyzers import LengthAnalyzer as LengthAnalyzer
+from labschool.analyzers import MissingExplanationAnalyzer as MissingExplanationAnalyzer
 from labschool.analyzers import TemplateAnalyzer as TemplateAnalyzer
+from labschool.analyzers import template_ranges as template_ranges

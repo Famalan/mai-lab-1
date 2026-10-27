@@ -11,7 +11,7 @@ from labschool.analyzers import LengthAnalyzer, TemplateAnalyzer
 from labschool.contracts import AnalysisContext
 from labschool.errors import AnalysisError, ConfigurationError, SchemaError
 from labschool.intake import IntakeService
-from labschool.models import AnalysisReport, Evidence, RubricFeedback
+from labschool.models import Evidence, RubricFeedback
 from labschool.parser import parse_submission
 from labschool.registry import default_registry
 from labschool.repository import InMemoryRepository
@@ -38,7 +38,9 @@ class SourceContractTests(unittest.TestCase):
                     )
                     results.append(reports)
                     self.assertEqual(len(reports), 2)
-        self.assertEqual(results[0], results[1])
+        self.assertEqual(
+            [r.findings for r in results[0]], [r.findings for r in results[1]]
+        )
 
     def sources(self, stack: ExitStack, rows: list[object]) -> list[object]:
         directory = stack.enter_context(TemporaryDirectory())
@@ -134,7 +136,8 @@ class AnalyzerContractTests(unittest.TestCase):
                 report = analyzer.analyze(self.submission, self.context)
                 self.assertIs(validate_report(report, self.submission, name), report)
                 self.assertEqual(
-                    report, analyzer.analyze(self.submission, self.context)
+                    report.findings,
+                    analyzer.analyze(self.submission, self.context).findings,
                 )
                 self.assertIsNone(report.score)
                 self.assertTrue(all(f.score is None for f in report.rubric_feedback))
@@ -210,7 +213,14 @@ class AnalyzerContractTests(unittest.TestCase):
         ):
             with self.subTest(item=item), self.assertRaises(AnalysisError):
                 validate_report(
-                    replace(base, evidence=(item,)), self.submission, "length"
+                    replace(
+                        base,
+                        evidence=(
+                            replace(item, submission_id=self.submission.submission_id),
+                        ),
+                    ),
+                    self.submission,
+                    "length",
                 )
 
     def test_report_validation_rejects_bad_schema_and_values(self) -> None:
@@ -219,6 +229,8 @@ class AnalyzerContractTests(unittest.TestCase):
             replace(base, schema_version="2.0"),
             replace(base, similarity=float("nan")),
             replace(base, score=2),
+            replace(base, score=1.5),
+            replace(base, score=float("nan")),
             replace(base, score=True),
             replace(base, analyzer_version=""),
             replace(base, submission_id="other"),
@@ -234,9 +246,15 @@ class AnalyzerContractTests(unittest.TestCase):
 
     def test_service_uses_registered_factory_without_class_branching(self) -> None:
         class ThirdAnalyzer:
+            analyzer_id = "third"
+            analyzer_version = "1.0.0"
+
             def analyze(self, submission, context):
-                return AnalysisReport(
-                    submission.submission_id,
+                from labschool.contracts import make_report
+
+                return make_report(
+                    submission,
+                    context,
                     "third",
                     "1.0.0",
                     (RubricFeedback("custom", context.assignment.title),),

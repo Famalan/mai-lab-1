@@ -1,5 +1,6 @@
 import math
 from collections.abc import Mapping
+from datetime import datetime
 from typing import NoReturn
 
 from .contracts import AnalysisContext, SubmissionLookup
@@ -9,7 +10,10 @@ from .registry import AnalyzerRegistry
 
 
 def validate_report(
-    report: object, submission: Submission, analyzer_id: str
+    report: object,
+    submission: Submission,
+    analyzer_id: str,
+    context: AnalysisContext | None = None,
 ) -> AnalysisReport:
     def fail(message: str) -> NoReturn:
         raise AnalysisError(analyzer_id, message)
@@ -21,6 +25,23 @@ def validate_report(
 
     if not isinstance(report, AnalysisReport):
         fail("Результат должен быть AnalysisReport")
+    if (
+        report.submission_hash != submission.content_hash
+        or not report.config_hash
+        or (context and report.config_hash != context.config_hash)
+    ):
+        fail("Другая версия сдачи или конфигурации")
+    if (
+        type(report.review_required) is not bool
+        or not isinstance(report.report_id, str)
+        or not report.report_id.strip()
+    ):
+        fail("Неверные метаданные")
+    try:
+        if datetime.fromisoformat(report.created_at).utcoffset() is None:
+            raise ValueError
+    except (TypeError, ValueError):
+        fail("Некорректное время отчёта")
     if report.schema_version != "1.0":
         fail("Несовместимая версия схемы отчёта")
     if (
@@ -50,7 +71,11 @@ def validate_report(
     if not isinstance(report.evidence, tuple):
         fail("evidence должен быть кортежем")
     for item in report.evidence:
-        if not isinstance(item, Evidence) or item.field not in ("text", "code"):
+        if (
+            not isinstance(item, Evidence)
+            or item.submission_id != submission.submission_id
+            or item.field not in ("text", "code")
+        ):
             fail("Некорректное поле evidence")
         lines = getattr(submission, item.field).splitlines()
         if (
@@ -103,9 +128,15 @@ class AnalysisService:
         analyzer = self._registry.create(analyzer_id)
         context = AnalysisContext(assignment, self._submissions)
         try:
-            return validate_report(
-                analyzer.analyze(submission, context), submission, analyzer_id
+            report = validate_report(
+                analyzer.analyze(submission, context), submission, analyzer_id, context
             )
+            if (
+                report.analyzer_version != analyzer.analyzer_version
+                or analyzer.analyzer_id != analyzer_id
+            ):
+                raise AnalysisError(analyzer_id, "Версия или имя не совпадает")
+            return report
         except AnalysisError:
             raise
         except Exception as exc:

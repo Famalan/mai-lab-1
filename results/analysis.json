@@ -26,16 +26,29 @@
         "text_nonempty_lines": 2,
         "code_nonempty_lines": 2
       },
-      "schema_version": "1.0"
+      "schema_version": "1.0",
+      "submission_hash": "28ac35174a4f077f2bb1c930e783db9adbdce9ea0cdc364b54b2630965179136",
+      "config_hash": "c9959188bd1def15588f4a8e91a7d01fef89382537e8e01ec11c43e7cc412ddb",
+      "review_required": false,
+      "report_id": "d2d30e77-6c4e-4272-9631-38f25866447c",
+      "created_at": "2026-12-11T21:41:15.178841+00:00",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "\u041d\u0435\u043f\u0443\u0441\u0442\u044b\u0435 \u0441\u0442\u0440\u043e\u043a\u0438: \u0442\u0435\u043a\u0441\u0442 - 2, \u043a\u043e\u0434 - 2. \u041f\u043e\u0434\u0441\u0447\u0451\u0442 \u043d\u0435 \u044f\u0432\u043b\u044f\u0435\u0442\u0441\u044f \u043e\u0446\u0435\u043d\u043a\u043e\u0439 \u043a\u0430\u0447\u0435\u0441\u0442\u0432\u0430 \u0440\u0435\u0448\u0435\u043d\u0438\u044f."
+        }
+      ]
     },
     {
       "submission_id": "demo-001",
       "analyzer_id": "template",
-      "analyzer_version": "1.0.0",
+      "analyzer_version": "1.1.0",
       "rubric_feedback": [
         {
           "criterion": "template",
-          "message": "\u0421 \u0448\u0430\u0431\u043b\u043e\u043d\u043e\u043c \u0441\u043e\u0432\u043f\u0430\u043b\u043e 2 \u0438\u0437 4 \u043d\u0435\u043f\u0443\u0441\u0442\u044b\u0445 \u0441\u0442\u0440\u043e\u043a. \u042d\u0442\u043e \u0440\u0430\u0437\u0440\u0435\u0448\u0451\u043d\u043d\u043e\u0435 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435, \u0430 \u043d\u0435 \u0441\u0432\u0438\u0434\u0435\u0442\u0435\u043b\u044c\u0441\u0442\u0432\u043e \u043f\u043b\u0430\u0433\u0438\u0430\u0442\u0430.",
+          "message": "\u0420\u0430\u0437\u0440\u0435\u0448\u0451\u043d\u043d\u044b\u0439 \u0448\u0430\u0431\u043b\u043e\u043d \u0437\u0430\u043d\u0438\u043c\u0430\u0435\u0442 2 \u0438\u0437 4 \u043d\u0435\u043f\u0443\u0441\u0442\u044b\u0445 \u0441\u0442\u0440\u043e\u043a.",
           "score": null
         }
       ],
@@ -45,14 +58,16 @@
           "start_line": 1,
           "end_line": 1,
           "excerpt": "\u0412\u0432\u0435\u0434\u0435\u043d\u0438\u0435",
-          "message": "\u0422\u043e\u0447\u043d\u0430\u044f \u0441\u0442\u0440\u043e\u043a\u0430 \u0440\u0430\u0437\u0440\u0435\u0448\u0451\u043d\u043d\u043e\u0433\u043e \u0448\u0430\u0431\u043b\u043e\u043d\u0430; \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u043e."
+          "message": "\u0422\u043e\u0447\u043d\u043e\u0435 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435 \u0441 \u0448\u0430\u0431\u043b\u043e\u043d\u043e\u043c \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u043e.",
+          "submission_id": "demo-001"
         },
         {
           "field": "code",
           "start_line": 3,
           "end_line": 3,
           "excerpt": "def solve():",
-          "message": "\u0422\u043e\u0447\u043d\u0430\u044f \u0441\u0442\u0440\u043e\u043a\u0430 \u0440\u0430\u0437\u0440\u0435\u0448\u0451\u043d\u043d\u043e\u0433\u043e \u0448\u0430\u0431\u043b\u043e\u043d\u0430; \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u043e."
+          "message": "\u0422\u043e\u0447\u043d\u043e\u0435 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435 \u0441 \u0448\u0430\u0431\u043b\u043e\u043d\u043e\u043c \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u043e.",
+          "submission_id": "demo-001"
         }
       ],
       "similarity": 0.5,
@@ -61,7 +76,37 @@
         "matched_lines": 2,
         "nonempty_lines": 4
       },
-      "schema_version": "1.0"
+      "schema_version": "1.0",
+      "submission_hash": "28ac35174a4f077f2bb1c930e783db9adbdce9ea0cdc364b54b2630965179136",
+      "config_hash": "c9959188bd1def15588f4a8e91a7d01fef89382537e8e01ec11c43e7cc412ddb",
+      "review_required": false,
+      "report_id": "aa25da74-30b6-472e-8b3a-c569a377c5d3",
+      "created_at": "2026-12-11T21:41:15.179054+00:00",
+      "findings": [
+        {
+          "kind": "similarity",
+          "score": 0.5,
+          "evidence": [
+            {
+              "field": "text",
+              "start_line": 1,
+              "end_line": 1,
+              "excerpt": "\u0412\u0432\u0435\u0434\u0435\u043d\u0438\u0435",
+              "message": "\u0422\u043e\u0447\u043d\u043e\u0435 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435 \u0441 \u0448\u0430\u0431\u043b\u043e\u043d\u043e\u043c \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u043e.",
+              "submission_id": "demo-001"
+            },
+            {
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3,
+              "excerpt": "def solve():",
+              "message": "\u0422\u043e\u0447\u043d\u043e\u0435 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435 \u0441 \u0448\u0430\u0431\u043b\u043e\u043d\u043e\u043c \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u043e.",
+              "submission_id": "demo-001"
+            }
+          ],
+          "explanation": "\u0420\u0430\u0437\u0440\u0435\u0448\u0451\u043d\u043d\u044b\u0439 \u0448\u0430\u0431\u043b\u043e\u043d \u0437\u0430\u043d\u0438\u043c\u0430\u0435\u0442 2 \u0438\u0437 4 \u043d\u0435\u043f\u0443\u0441\u0442\u044b\u0445 \u0441\u0442\u0440\u043e\u043a."
+        }
+      ]
     },
     {
       "submission_id": "demo-002",
@@ -81,16 +126,29 @@
         "text_nonempty_lines": 1,
         "code_nonempty_lines": 1
       },
-      "schema_version": "1.0"
+      "schema_version": "1.0",
+      "submission_hash": "eb538bd5fb5147a0f4b57f1e2e4b1708c7ea83578c2e44bb9d08ea175ee468d5",
+      "config_hash": "c9959188bd1def15588f4a8e91a7d01fef89382537e8e01ec11c43e7cc412ddb",
+      "review_required": false,
+      "report_id": "50e33d78-9e23-46b7-91b3-28ddc60ad4a8",
+      "created_at": "2026-12-11T21:41:15.179105+00:00",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "\u041d\u0435\u043f\u0443\u0441\u0442\u044b\u0435 \u0441\u0442\u0440\u043e\u043a\u0438: \u0442\u0435\u043a\u0441\u0442 - 1, \u043a\u043e\u0434 - 1. \u041f\u043e\u0434\u0441\u0447\u0451\u0442 \u043d\u0435 \u044f\u0432\u043b\u044f\u0435\u0442\u0441\u044f \u043e\u0446\u0435\u043d\u043a\u043e\u0439 \u043a\u0430\u0447\u0435\u0441\u0442\u0432\u0430 \u0440\u0435\u0448\u0435\u043d\u0438\u044f."
+        }
+      ]
     },
     {
       "submission_id": "demo-002",
       "analyzer_id": "template",
-      "analyzer_version": "1.0.0",
+      "analyzer_version": "1.1.0",
       "rubric_feedback": [
         {
           "criterion": "template",
-          "message": "\u0421 \u0448\u0430\u0431\u043b\u043e\u043d\u043e\u043c \u0441\u043e\u0432\u043f\u0430\u043b\u043e 0 \u0438\u0437 2 \u043d\u0435\u043f\u0443\u0441\u0442\u044b\u0445 \u0441\u0442\u0440\u043e\u043a. \u042d\u0442\u043e \u0440\u0430\u0437\u0440\u0435\u0448\u0451\u043d\u043d\u043e\u0435 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435, \u0430 \u043d\u0435 \u0441\u0432\u0438\u0434\u0435\u0442\u0435\u043b\u044c\u0441\u0442\u0432\u043e \u043f\u043b\u0430\u0433\u0438\u0430\u0442\u0430.",
+          "message": "\u0420\u0430\u0437\u0440\u0435\u0448\u0451\u043d\u043d\u044b\u0439 \u0448\u0430\u0431\u043b\u043e\u043d \u0437\u0430\u043d\u0438\u043c\u0430\u0435\u0442 0 \u0438\u0437 2 \u043d\u0435\u043f\u0443\u0441\u0442\u044b\u0445 \u0441\u0442\u0440\u043e\u043a.",
           "score": null
         }
       ],
@@ -101,7 +159,20 @@
         "matched_lines": 0,
         "nonempty_lines": 2
       },
-      "schema_version": "1.0"
+      "schema_version": "1.0",
+      "submission_hash": "eb538bd5fb5147a0f4b57f1e2e4b1708c7ea83578c2e44bb9d08ea175ee468d5",
+      "config_hash": "c9959188bd1def15588f4a8e91a7d01fef89382537e8e01ec11c43e7cc412ddb",
+      "review_required": false,
+      "report_id": "2f10d817-5d27-4f89-975a-53e5294d698b",
+      "created_at": "2026-12-11T21:41:15.179141+00:00",
+      "findings": [
+        {
+          "kind": "similarity",
+          "score": 0.0,
+          "evidence": [],
+          "explanation": "\u0420\u0430\u0437\u0440\u0435\u0448\u0451\u043d\u043d\u044b\u0439 \u0448\u0430\u0431\u043b\u043e\u043d \u0437\u0430\u043d\u0438\u043c\u0430\u0435\u0442 0 \u0438\u0437 2 \u043d\u0435\u043f\u0443\u0441\u0442\u044b\u0445 \u0441\u0442\u0440\u043e\u043a."
+        }
+      ]
     }
   ]
 }

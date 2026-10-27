@@ -73,7 +73,7 @@ def main() -> None:
             "installation.json",
             [
                 "-c",
-                "import json, importlib.metadata, labschool; print(json.dumps({'installed':'site-packages' in labschool.__file__, 'version': importlib.metadata.version('labschool-core'), 'plugins': [p.name for p in importlib.metadata.entry_points(group='labschool.analyzers')]}))",
+                "import json, importlib.metadata, labschool; print(json.dumps({'installed': 'site-packages' in labschool.__file__, 'version': importlib.metadata.version('labschool-core'), 'plugins': [p.name for p in importlib.metadata.entry_points(group='labschool.analyzers')]}))",
             ],
             0,
         ),

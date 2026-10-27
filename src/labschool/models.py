@@ -1,6 +1,8 @@
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from hashlib import sha256
+from uuid import uuid4
 
 
 @dataclass(frozen=True)
@@ -63,6 +65,15 @@ class Evidence:
     end_line: int
     excerpt: str
     message: str
+    submission_id: str = ""
+
+
+@dataclass(frozen=True)
+class Finding:
+    kind: str
+    score: float | None
+    evidence: tuple[Evidence, ...]
+    explanation: str
 
 
 @dataclass(frozen=True)
@@ -76,10 +87,30 @@ class AnalysisReport:
     score: float | None = None
     metrics: tuple[tuple[str, int], ...] = ()
     schema_version: str = "1.0"
+    submission_hash: str = ""
+    config_hash: str = ""
+    review_required: bool = False
+    report_id: str = field(default_factory=lambda: str(uuid4()))
+    created_at: str = field(
+        default_factory=lambda: datetime.now(timezone.utc).isoformat()
+    )
+
+    @property
+    def findings(self) -> tuple[Finding, ...]:
+        return tuple(
+            Finding(
+                "similarity" if self.similarity is not None else "rubric_feedback",
+                self.similarity if self.similarity is not None else f.score,
+                self.evidence,
+                f.message,
+            )
+            for f in self.rubric_feedback
+        )
 
     def to_dict(self) -> dict[str, object]:
         from dataclasses import asdict
 
         result = asdict(self)
+        result["findings"] = [asdict(f) for f in self.findings]
         result["metrics"] = dict(self.metrics)
         return result

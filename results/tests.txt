@@ -44,11 +44,13 @@ test_unknown_and_missing_fields (tests.test_intake.IntakeTests.test_unknown_and_
 test_unknown_assignment (tests.test_intake.IntakeTests.test_unknown_assignment) ... ok
 test_valid_mapping_and_json (tests.test_intake.IntakeTests.test_valid_mapping_and_json) ... ok
 test_wrong_types (tests.test_intake.IntakeTests.test_wrong_types) ... ok
+test_extensions (tests.test_lecture.Lecture.test_extensions) ... ok
 test_extreme (tests.test_lecture.Lecture.test_extreme) ... ok
 test_fields (tests.test_lecture.Lecture.test_fields) ... ok
 test_lecture_imports (tests.test_lecture.Lecture.test_lecture_imports) ... ok
+test_two_line_evidence (tests.test_lecture.Lecture.test_two_line_evidence) ... ok
 
 ----------------------------------------------------------------------
-Ran 49 tests in 0.007s
+Ran 51 tests in 0.009s
 
 OK

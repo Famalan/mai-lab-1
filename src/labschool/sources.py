@@ -86,3 +86,17 @@ class InMemorySource:
             if self.closed:
                 raise RuntimeError("Источник уже закрыт")
             yield SourceRecord(line, deepcopy(payload))
+
+
+from contextlib import nullcontext
+from io import StringIO
+
+
+class StringSource:
+    def __init__(self, stream: StringIO) -> None:
+        self.stream = stream
+
+    def open(self) -> nullcontext[Iterator[SourceRecord]]:
+        return nullcontext(
+            (SourceRecord(n, line) for n, line in enumerate(self.stream, 1))
+        )

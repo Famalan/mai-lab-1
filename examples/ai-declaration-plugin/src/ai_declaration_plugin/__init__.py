@@ -1,8 +1,11 @@
-from labschool.contracts import AnalysisContext
+from labschool.contracts import AnalysisContext, make_report
 from labschool.models import AnalysisReport, RubricFeedback, Submission
 
 
 class AIDeclarationAnalyzer:
+    analyzer_id = "ai-declaration"
+    analyzer_version = "1.0.0"
+
     def analyze(
         self, submission: Submission, context: AnalysisContext
     ) -> AnalysisReport:
@@ -15,10 +18,12 @@ class AIDeclarationAnalyzer:
             if valid
             else "При used=true нужны инструмент и цель."
         )
-        return AnalysisReport(
-            submission.submission_id,
+        return make_report(
+            submission,
+            context,
             "ai-declaration",
             "1.0.0",
             (RubricFeedback("ai_declaration", message),),
+            review_required=declaration.used and not declaration.verified_by_student,
             metrics=(("declaration_valid", int(valid)),),
         )
