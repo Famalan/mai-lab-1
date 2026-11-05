@@ -49,8 +49,15 @@ test_extreme (tests.test_lecture.Lecture.test_extreme) ... ok
 test_fields (tests.test_lecture.Lecture.test_fields) ... ok
 test_lecture_imports (tests.test_lecture.Lecture.test_lecture_imports) ... ok
 test_two_line_evidence (tests.test_lecture.Lecture.test_two_line_evidence) ... ok
+test_cases (tests.test_similarity.Similarity.test_cases) ... ok
+test_comparison_exports (tests.test_similarity.Similarity.test_comparison_exports) ... ok
+test_contract (tests.test_similarity.Similarity.test_contract) ... ok
+test_corpus (tests.test_similarity.Similarity.test_corpus) ... ok
+test_function_header (tests.test_similarity.Similarity.test_function_header) ... ok
+test_lexical_order (tests.test_similarity.Similarity.test_lexical_order) ... ok
+test_provenance (tests.test_similarity.Similarity.test_provenance) ... ok
 
 ----------------------------------------------------------------------
-Ran 51 tests in 0.009s
+Ran 58 tests in 0.018s
 
 OK

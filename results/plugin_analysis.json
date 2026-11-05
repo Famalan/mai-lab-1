@@ -29,8 +29,8 @@
       "submission_hash": "28ac35174a4f077f2bb1c930e783db9adbdce9ea0cdc364b54b2630965179136",
       "config_hash": "c9959188bd1def15588f4a8e91a7d01fef89382537e8e01ec11c43e7cc412ddb",
       "review_required": false,
-      "report_id": "a0a946b4-82c5-4422-a108-7336f3c4bcb9",
-      "created_at": "2026-12-11T21:41:15.214917+00:00",
+      "report_id": "395eec1b-6b7f-4b0f-85f5-a930139fe951",
+      "created_at": "2026-12-11T21:41:18.467831+00:00",
       "findings": [
         {
           "kind": "rubric_feedback",
@@ -61,8 +61,8 @@
       "submission_hash": "eb538bd5fb5147a0f4b57f1e2e4b1708c7ea83578c2e44bb9d08ea175ee468d5",
       "config_hash": "c9959188bd1def15588f4a8e91a7d01fef89382537e8e01ec11c43e7cc412ddb",
       "review_required": true,
-      "report_id": "feb7176b-7f91-40ec-be91-c3e22c90e607",
-      "created_at": "2026-12-11T21:41:15.215146+00:00",
+      "report_id": "7eb51904-4a14-4144-8758-19db4fa0a0e8",
+      "created_at": "2026-12-11T21:41:18.468066+00:00",
       "findings": [
         {
           "kind": "rubric_feedback",
