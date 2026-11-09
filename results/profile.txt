@@ -1,0 +1,26 @@
+         1549675 function calls (1405109 primitive calls) in 0.232 seconds
+
+   Ordered by: cumulative time
+   List reduced from 92 to 18 due to restriction <18>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     1001    0.003    0.000    0.232    0.000 similarity.py:90(pipeline)
+     1000    0.019    0.000    0.197    0.000 similarity.py:60(extract)
+     7071    0.002    0.000    0.062    0.000 ast.py:115(dump)
+69220/7071    0.042    0.000    0.060    0.000 ast.py:127(_format)
+15436/986    0.004    0.000    0.056    0.000 ast.py:403(visit)
+15436/986    0.016    0.000    0.055    0.000 similarity.py:48(generic_visit)
+15436/986    0.012    0.000    0.053    0.000 ast.py:477(generic_visit)
+51972/30849    0.006    0.000    0.033    0.000 {method 'join' of 'str' objects}
+12180/7250    0.002    0.000    0.026    0.000 ast.py:172(<genexpr>)
+    16422    0.004    0.000    0.024    0.000 ast.py:369(walk)
+    15436    0.003    0.000    0.019    0.000 {method 'extend' of 'collections.deque' objects}
+     1000    0.003    0.000    0.019    0.000 parser.py:61(parse_submission)
+   395447    0.016    0.000    0.016    0.000 {built-in method builtins.isinstance}
+    29886    0.008    0.000    0.016    0.000 ast.py:269(iter_child_nodes)
+     1000    0.001    0.000    0.013    0.000 models.py:33(content_hash)
+    23917    0.006    0.000    0.012    0.000 tokenize.py:577(_generate_tokens_from_c_tokenizer)
+   269308    0.012    0.000    0.012    0.000 {built-in method builtins.getattr}
+   100960    0.008    0.000    0.011    0.000 ast.py:257(iter_fields)
+
+

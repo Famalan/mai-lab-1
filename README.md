@@ -20,8 +20,17 @@ python scripts/defense.py
 
 [ЛР 1 · Приём и расширяемость](LAB1.md). Для демонстрации конфликта выполните `labschool import data/invalid_submissions.jsonl --assignments data/assignments.json`. Код выхода 1 означает частичный успех, 2 — ошибку запуска. Команда `python scripts/verify.py` обновляет результаты проверок установленного пакета в results.
 
+## [ЛР 2 · Сходство](LAB2.md)
+
+```sh
+python scripts/corpus.py
+python scripts/evaluate.py
+labschool analyze data/lecture.jsonl --assignments data/assignments.json --analyzer similarity
+python -m unittest tests.test_similarity -v
+```
+
 Импорты из лекции через src/school_lab и команда python -m school_lab.cli используют те же модели и сервисы, что и labschool.
 
 При сравнении AST исходный код разбирается целиком. Поддеревья, пересекающие шаблон, пропускаются. Остальные получают номера исходных строк. Заново создать корпус можно командой python scripts/corpus.py.
 
-Проверка сборки lab-2-stage-a от 12 декабря 2026 г. Из исходников и после установки wheel прошли все тесты (58). Восстановленные даты этапов сохранены. Для каждого тега используйте чистое окружение.
+Проверка сборки lab-2 от 12 декабря 2026 г. Из исходников и после установки wheel прошли все тесты (59). Восстановленные даты этапов сохранены. Для каждого тега используйте чистое окружение.

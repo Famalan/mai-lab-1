@@ -36,6 +36,10 @@ def main(argv: list[str] | None = None) -> int:
         selected = []
         if args.command == "analyze":
             registry = default_registry(plugins=args.plugins)
+            if args.analyzers and "similarity" in args.analyzers:
+                from .similarity import SimilarityAnalyzer
+
+                registry.register("similarity", SimilarityAnalyzer)
             selected = args.analyzers or list(registry.names())
             for name in selected:
                 registry.create(name)

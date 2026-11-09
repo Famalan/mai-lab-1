@@ -75,6 +75,28 @@ class Similarity(TestCase):
         )
         self.assertFalse(extract("x=1", "x=1").tokens)
 
+    def test_template_change(self) -> None:
+        from labschool.contracts import AnalysisContext
+        from labschool.parser import parse_submission
+        from labschool.repository import InMemoryRepository
+        from labschool.similarity import entry
+
+        from tests.fixtures import assignments, submission
+
+        ctx = AnalysisContext(assignments()["lab-1"], InMemoryRepository())
+        source = "from typing import Iterable\nfrom math import sqrt\n"
+        a = parse_submission(submission(code=source + "x=1"))
+        b = parse_submission(
+            submission(code=source + "y=2", student_id="other", submission_id="other")
+        )
+        new = replace(ctx, assignment=replace(ctx.assignment, template_code=source))
+        old, updated = [
+            compare(entry(a, c), entry(b, c), "token", 0.3) for c in (ctx, new)
+        ]
+        self.assertTrue(old["review_required"])
+        self.assertFalse(updated["review_required"])
+        self.assertNotEqual(old["config_hash"], updated["config_hash"])
+
     def test_function_header(self) -> None:
         a, b = list(self.items.values())[:2]
         f = extract("def solve():\n    return 42", "def solve():")

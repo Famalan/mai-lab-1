@@ -11,9 +11,9 @@ from .comparison import Spans as Spans
 from .comparison import compare as compare
 from .comparison import eligible as eligible
 from .comparison import top_k as top_k
-from .contracts import AnalysisContext
+from .contracts import AnalysisContext, make_report
 from .errors import SchemaError
-from .models import Assignment
+from .models import AnalysisReport, Assignment, Evidence, RubricFeedback, Submission
 from .parser import parse_submission
 from .repository import InMemoryRepository
 
@@ -110,3 +110,65 @@ def pipeline(
                 configs[s.assignment_id],
                 f,
             )
+
+
+def entry(s: Submission, context: AnalysisContext) -> Entry:
+    return Entry(
+        s.submission_id,
+        s.student_id,
+        s.assignment_id,
+        context.config_hash,
+        extract(s.code, context.assignment.template_code),
+    )
+
+
+class SimilarityAnalyzer:
+    analyzer_id = "similarity"
+    analyzer_version = "1.1"
+
+    def analyze(
+        self, submission: Submission, context: AnalysisContext
+    ) -> AnalysisReport:
+        current = entry(submission, context)
+        candidates = (
+            entry(s, context)
+            for s in context.submissions.all()
+            if s.assignment_id == submission.assignment_id
+            and s.student_id != submission.student_id
+        )
+        best = top_k(current, candidates, 1, "ast")
+        score = best[0]["score"] if best else None
+        evidence = []
+        message = "Недостаточно данных для сравнения"
+        if best and score is not None:
+            row = best[0]
+            other = row["evidence"][1]
+            message = f"{row['method']}, кандидат {other['submission_id']}, строки {other['ranges']}. Шаблон исключён. Требуется интерпретация человеком."
+            lines = submission.code.splitlines()
+            for a, b in row["evidence"][0]["ranges"]:
+                evidence.append(
+                    Evidence(
+                        "code",
+                        a,
+                        b,
+                        "\n".join(lines[a - 1 : b]),
+                        "Общие признаки",
+                        submission.submission_id,
+                    )
+                )
+        if current.features.error or (best and best[0]["errors"]):
+            message += " Ошибка синтаксиса, использованы токены."
+        return make_report(
+            submission,
+            context,
+            self.analyzer_id,
+            self.analyzer_version,
+            (RubricFeedback("comparison", message),),
+            similarity=score,
+            evidence=tuple(evidence),
+            review_required=bool(
+                best
+                and score is not None
+                and score >= (0.30 if best[0]["method"] == "token" else 1.0)
+            ),
+        )

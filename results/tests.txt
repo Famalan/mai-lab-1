@@ -56,8 +56,9 @@ test_corpus (tests.test_similarity.Similarity.test_corpus) ... ok
 test_function_header (tests.test_similarity.Similarity.test_function_header) ... ok
 test_lexical_order (tests.test_similarity.Similarity.test_lexical_order) ... ok
 test_provenance (tests.test_similarity.Similarity.test_provenance) ... ok
+test_template_change (tests.test_similarity.Similarity.test_template_change) ... ok
 
 ----------------------------------------------------------------------
-Ran 58 tests in 0.018s
+Ran 59 tests in 0.019s
 
 OK
