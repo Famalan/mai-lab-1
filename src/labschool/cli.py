@@ -28,6 +28,13 @@ def main(argv: list[str] | None = None) -> int:
     analyzer.add_argument("--assignments", type=Path, required=True)
     analyzer.add_argument("--analyzer", action="append", dest="analyzers")
     analyzer.add_argument("--plugins", action="store_true")
+    batch_cmd = commands.add_parser("batch")
+    batch_cmd.add_argument("file", type=Path)
+    batch_cmd.add_argument("--assignments", type=Path, required=True)
+    batch_cmd.add_argument("--analyzer", default="length")
+    batch_cmd.add_argument("--concurrency-limit", type=int, default=3)
+    batch_cmd.add_argument("--queue-limit", type=int, default=32)
+    batch_cmd.add_argument("--timeout", type=float, default=10)
     args = parser.parse_args(argv)
     try:
         assignments = parse_assignments(args.assignments.read_bytes())
@@ -60,8 +67,33 @@ def main(argv: list[str] | None = None) -> int:
                             {"submission_id": submission.submission_id, **exc.to_dict()}
                         )
             output["reports"] = reports
+        if args.command == "batch":
+            import asyncio
+
+            from .batch import batch
+
+            output["jobs"] = asyncio.run(
+                batch(
+                    repository,
+                    assignments,
+                    args.analyzer,
+                    args.concurrency_limit,
+                    args.queue_limit,
+                    args.timeout,
+                )
+            )
+            for job in output["jobs"]:
+                if job["status"] != "succeeded":
+                    output["errors"].append(
+                        {
+                            "code": job["error_code"] or job["status"],
+                            "field": "job_id",
+                            "job_id": job["job_id"],
+                            "message": job["status"],
+                        }
+                    )
         _print(output)
-        return 1 if report.errors else 0
+        return int(bool(output["errors"]))
     except DomainError as exc:
         _print({"accepted": [], "duplicate": [], "errors": [exc.to_dict()]})
         return 2

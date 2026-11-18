@@ -119,3 +119,16 @@ class CliTests(unittest.TestCase):
         self.assertEqual(len(report["reports"]), 4)
         self.assertEqual(len(report["errors"]), 2)
         self.assertTrue(all(e["code"] == "analyzer_error" for e in report["errors"]))
+
+    def test_batch_exit_code(self) -> None:
+        code, r = self.call_cli(
+            "batch",
+            "data/submissions.jsonl",
+            "--assignments",
+            "data/assignments.json",
+            "--timeout",
+            "0.00001",
+        )
+        self.assertEqual(code, 1)
+        self.assertEqual([j["status"] for j in r["jobs"]], ["timed_out"] * 2)
+        self.assertEqual([e["code"] for e in r["errors"]], ["timeout"] * 2)

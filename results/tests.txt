@@ -1,4 +1,5 @@
 test_analysis_uses_each_unique_submission_once (tests.test_cli.CliTests.test_analysis_uses_each_unique_submission_once) ... ok
+test_batch_exit_code (tests.test_cli.CliTests.test_batch_exit_code) ... ok
 test_cli_continues_after_analyzer_error (tests.test_cli.CliTests.test_cli_continues_after_analyzer_error) ... ok
 test_conflict_and_bad_rows_are_visible (tests.test_cli.CliTests.test_conflict_and_bad_rows_are_visible) ... ok
 test_io_and_configuration_failures (tests.test_cli.CliTests.test_io_and_configuration_failures) ... ok
@@ -44,6 +45,11 @@ test_unknown_and_missing_fields (tests.test_intake.IntakeTests.test_unknown_and_
 test_unknown_assignment (tests.test_intake.IntakeTests.test_unknown_assignment) ... ok
 test_valid_mapping_and_json (tests.test_intake.IntakeTests.test_valid_mapping_and_json) ... ok
 test_wrong_types (tests.test_intake.IntakeTests.test_wrong_types) ... ok
+test_failure (tests.test_jobs.Jobs.test_failure) ... ok
+test_limit (tests.test_jobs.Jobs.test_limit) ... ok
+test_partial_pipe_timeout (tests.test_jobs.Jobs.test_partial_pipe_timeout) ... ok
+test_persistence_failure_is_local (tests.test_jobs.Jobs.test_persistence_failure_is_local) ... ok
+test_shutdown (tests.test_jobs.Jobs.test_shutdown) ... ok
 test_extensions (tests.test_lecture.Lecture.test_extensions) ... ok
 test_extreme (tests.test_lecture.Lecture.test_extreme) ... ok
 test_fields (tests.test_lecture.Lecture.test_fields) ... ok
@@ -59,6 +65,6 @@ test_provenance (tests.test_similarity.Similarity.test_provenance) ... ok
 test_template_change (tests.test_similarity.Similarity.test_template_change) ... ok
 
 ----------------------------------------------------------------------
-Ran 59 tests in 0.019s
+Ran 65 tests in 0.100s
 
 OK
