@@ -30,8 +30,8 @@
       "submission_hash": "28ac35174a4f077f2bb1c930e783db9adbdce9ea0cdc364b54b2630965179136",
       "config_hash": "c9959188bd1def15588f4a8e91a7d01fef89382537e8e01ec11c43e7cc412ddb",
       "review_required": false,
-      "report_id": "094dcaf7-0d0f-46df-88fc-4b2a9f6dfaa4",
-      "created_at": "2026-12-11T21:41:24.541690+00:00",
+      "report_id": "44c306af-cb20-40c6-a2c7-9fc1120b4a00",
+      "created_at": "2026-12-11T21:41:29.048517+00:00",
       "findings": [
         {
           "kind": "rubric_feedback",
@@ -80,8 +80,8 @@
       "submission_hash": "28ac35174a4f077f2bb1c930e783db9adbdce9ea0cdc364b54b2630965179136",
       "config_hash": "c9959188bd1def15588f4a8e91a7d01fef89382537e8e01ec11c43e7cc412ddb",
       "review_required": false,
-      "report_id": "f77c4269-34fe-4335-be96-420bb9154f28",
-      "created_at": "2026-12-11T21:41:24.541899+00:00",
+      "report_id": "2fc00391-49a0-41b1-8cf5-ad2835f84057",
+      "created_at": "2026-12-11T21:41:29.048747+00:00",
       "findings": [
         {
           "kind": "similarity",
@@ -130,8 +130,8 @@
       "submission_hash": "eb538bd5fb5147a0f4b57f1e2e4b1708c7ea83578c2e44bb9d08ea175ee468d5",
       "config_hash": "c9959188bd1def15588f4a8e91a7d01fef89382537e8e01ec11c43e7cc412ddb",
       "review_required": false,
-      "report_id": "9a18e9b9-daeb-48ca-9ea6-7a4b3906207c",
-      "created_at": "2026-12-11T21:41:24.541949+00:00",
+      "report_id": "308729cb-3961-4c84-a512-c350d2e0cd59",
+      "created_at": "2026-12-11T21:41:29.048793+00:00",
       "findings": [
         {
           "kind": "rubric_feedback",
@@ -163,8 +163,8 @@
       "submission_hash": "eb538bd5fb5147a0f4b57f1e2e4b1708c7ea83578c2e44bb9d08ea175ee468d5",
       "config_hash": "c9959188bd1def15588f4a8e91a7d01fef89382537e8e01ec11c43e7cc412ddb",
       "review_required": false,
-      "report_id": "8009f736-95c5-4446-8a8b-04952f373937",
-      "created_at": "2026-12-11T21:41:24.541985+00:00",
+      "report_id": "4f54e530-9377-4785-855e-486f4da7f966",
+      "created_at": "2026-12-11T21:41:29.048827+00:00",
       "findings": [
         {
           "kind": "similarity",

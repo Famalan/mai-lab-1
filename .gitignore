@@ -6,3 +6,6 @@ build/
 dist/
 .DS_Store
 *.bundle
+*.sqlite*
+*.db*
+.ruff_cache/

@@ -24,7 +24,7 @@ def main(argv: list[str] | None = None) -> int:
     analyzer = commands.add_parser(
         "analyze", help="Принять файл и запустить анализаторы"
     )
-    analyzer.add_argument("file", type=Path)
+    analyzer.add_argument("file")
     analyzer.add_argument("--assignments", type=Path, required=True)
     analyzer.add_argument("--analyzer", action="append", dest="analyzers")
     analyzer.add_argument("--plugins", action="store_true")
@@ -35,8 +35,25 @@ def main(argv: list[str] | None = None) -> int:
     batch_cmd.add_argument("--concurrency-limit", type=int, default=3)
     batch_cmd.add_argument("--queue-limit", type=int, default=32)
     batch_cmd.add_argument("--timeout", type=float, default=10)
+    import sqlite3
+
+    from .persistent import configure, execute
+
+    configure(commands, analyzer)
     args = parser.parse_args(argv)
     try:
+        if hasattr(args, "timeout") and (
+            not 0 < args.timeout < float("inf")
+            or min(
+                getattr(args, "queue_limit", 1), getattr(args, "concurrency_limit", 1)
+            )
+            < 1
+        ):
+            parser.error("Нужны положительные конечные лимиты")
+        if getattr(args, "db", None):
+            result, status = execute(args)
+            _print(result)
+            return status
         assignments = parse_assignments(args.assignments.read_bytes())
         repository = InMemoryRepository()
         service = IntakeService(repository, assignments)
@@ -97,7 +114,7 @@ def main(argv: list[str] | None = None) -> int:
     except DomainError as exc:
         _print({"accepted": [], "duplicate": [], "errors": [exc.to_dict()]})
         return 2
-    except OSError as exc:
+    except (OSError, sqlite3.Error) as exc:
         _print(
             {
                 "accepted": [],

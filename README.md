@@ -29,10 +29,22 @@ labschool analyze data/lecture.jsonl --assignments data/assignments.json --analy
 python -m unittest tests.test_similarity -v
 ```
 
+## [ЛР 3 · Конкурентность и состояние](LAB3.md)
+
+```sh
+labschool batch data/lecture.jsonl --assignments data/assignments.json --concurrency-limit 3 --queue-limit 20
+labschool submit data/submissions.jsonl --assignments data/assignments.json --db school.db
+labschool analyze demo-001 --assignments data/assignments.json --analyzer template --key run-1 --db school.db
+python scripts/performance.py
+python -m unittest tests.test_jobs tests.test_storage -v
+```
+
+Скопируйте job_id из JSON в переменную JOB. В новом процессе работают `labschool status "$JOB" --db school.db` и `labschool report "$JOB" --db school.db`. После остановки всех исполнителей `labschool recover --db school.db` помечает незавершённые попытки как failed. Для нового запуска укажите новый ключ.
+
 Импорты из лекции через src/school_lab и команда python -m school_lab.cli используют те же модели и сервисы, что и labschool.
 
 Команда batch возвращает 1 при ошибке импорта или любого задания. При сбое записи исполнитель изолирует ошибку и пытается сохранить failed с кодом storage_error. Если недоступно и хранилище статуса, возвращается storage_unavailable. После восстановления доступа проверьте историю перед повтором.
 
 При сравнении AST исходный код разбирается целиком. Поддеревья, пересекающие шаблон, пропускаются. Остальные получают номера исходных строк. Заново создать корпус можно командой python scripts/corpus.py.
 
-Проверка сборки lab-3-stage-a от 12 декабря 2026 г. Из исходников и после установки wheel прошли все тесты (65). Восстановленные даты этапов сохранены. Для каждого тега используйте чистое окружение.
+Проверка сборки lab-3 от 12 декабря 2026 г. Из исходников и после установки wheel прошли все тесты (70). Восстановленные даты этапов сохранены. Для каждого тега используйте чистое окружение.

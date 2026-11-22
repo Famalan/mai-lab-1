@@ -63,8 +63,13 @@ test_function_header (tests.test_similarity.Similarity.test_function_header) ...
 test_lexical_order (tests.test_similarity.Similarity.test_lexical_order) ... ok
 test_provenance (tests.test_similarity.Similarity.test_provenance) ... ok
 test_template_change (tests.test_similarity.Similarity.test_template_change) ... ok
+test_cli_storage_failure (tests.test_storage.Storage.test_cli_storage_failure) ... ok
+test_contract (tests.test_storage.Storage.test_contract) ... ok
+test_processes (tests.test_storage.Storage.test_processes) ... ok
+test_report_binding_and_private_key (tests.test_storage.Storage.test_report_binding_and_private_key) ... ok
+test_rollback (tests.test_storage.Storage.test_rollback) ... ok
 
 ----------------------------------------------------------------------
-Ran 65 tests in 0.100s
+Ran 70 tests in 0.685s
 
 OK
