@@ -12,7 +12,9 @@
   "registered_analyzers": [
     "length",
     "template",
-    "ai-declaration"
+    "ai-declaration",
+    "broken",
+    "offline"
   ],
   "valid_declaration": {
     "submission_id": "demo-002",
@@ -35,8 +37,8 @@
     "submission_hash": "eb538bd5fb5147a0f4b57f1e2e4b1708c7ea83578c2e44bb9d08ea175ee468d5",
     "config_hash": "c9959188bd1def15588f4a8e91a7d01fef89382537e8e01ec11c43e7cc412ddb",
     "review_required": true,
-    "report_id": "769c4204-5cbc-41f0-a002-de23841c729b",
-    "created_at": "2026-12-11T21:41:29.147002+00:00",
+    "report_id": "70de078c-f01e-491f-9e6c-5ca9fb8202ab",
+    "created_at": "2026-12-11T21:41:36.951793+00:00",
     "findings": [
       {
         "kind": "rubric_feedback",
@@ -67,8 +69,8 @@
     "submission_hash": "b08a67fcea57b30b3df5cb7d57df014ae3a6c572142b4debabc34d6ef86bbcdd",
     "config_hash": "c9959188bd1def15588f4a8e91a7d01fef89382537e8e01ec11c43e7cc412ddb",
     "review_required": true,
-    "report_id": "12e547ec-148e-4954-af81-9f3df55a89a3",
-    "created_at": "2026-12-11T21:41:29.147209+00:00",
+    "report_id": "8929759c-a0ff-4796-a2aa-8f4cd8a18f02",
+    "created_at": "2026-12-11T21:41:36.952020+00:00",
     "findings": [
       {
         "kind": "rubric_feedback",

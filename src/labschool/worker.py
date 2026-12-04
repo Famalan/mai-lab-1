@@ -3,7 +3,7 @@ import multiprocessing
 from multiprocessing.connection import Connection
 
 from .analysis import AnalysisService
-from .errors import AnalysisError
+from .errors import AnalysisError, TransientError
 from .jobs import AnalysisJob
 from .models import AnalysisReport, Assignment, Submission
 from .registry import AnalyzerRegistry, default_registry
@@ -33,6 +33,8 @@ def _compute(
                 registry(plugins), repo, {assignment.assignment_id: assignment}
             ).analyze(j.submission_id, j.analyzer_id)
             pipe.send(report)
+        except TransientError:
+            pipe.send("unavailable")
         except Exception:
             pipe.send(None)
 
@@ -54,6 +56,8 @@ async def compute(
         receiver = asyncio.create_task(asyncio.to_thread(read.recv))
         try:
             report = await asyncio.shield(receiver)
+            if report == "unavailable":
+                raise TransientError()
             if report is None:
                 raise AnalysisError(j.analyzer_id, "Отказ анализатора")
             return report

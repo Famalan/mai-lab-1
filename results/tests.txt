@@ -28,6 +28,11 @@ test_plugin_load_failure (tests.test_extensions.ExtensionTests.test_plugin_load_
 test_real_plugin_contract_including_defensive_invalid_declaration (tests.test_extensions.ExtensionTests.test_real_plugin_contract_including_defensive_invalid_declaration) ... ok
 test_timing_records_failed_calls (tests.test_extensions.ExtensionTests.test_timing_records_failed_calls) ... ok
 test_typed_timing_decorator_preserves_signature_metadata_and_result (tests.test_extensions.ExtensionTests.test_typed_timing_decorator_preserves_signature_metadata_and_result) ... ok
+test_controlled (tests.test_failures.Failures.test_controlled) ... ok
+test_crashes (tests.test_failures.Failures.test_crashes) ... ok
+test_plugins (tests.test_failures.Failures.test_plugins) ... ok
+test_repeat_result (tests.test_failures.Failures.test_repeat_result) ... ok
+test_retry_insert_rollback (tests.test_failures.Failures.test_retry_insert_rollback) ... ok
 test_ai_declaration_validation (tests.test_intake.IntakeTests.test_ai_declaration_validation) ... ok
 test_assignment_parser (tests.test_intake.IntakeTests.test_assignment_parser) ... ok
 test_bad_timestamps (tests.test_intake.IntakeTests.test_bad_timestamps) ... ok
@@ -70,6 +75,6 @@ test_report_binding_and_private_key (tests.test_storage.Storage.test_report_bind
 test_rollback (tests.test_storage.Storage.test_rollback) ... ok
 
 ----------------------------------------------------------------------
-Ran 70 tests in 0.685s
+Ran 75 tests in 2.401s
 
 OK

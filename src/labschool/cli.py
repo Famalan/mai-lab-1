@@ -64,7 +64,11 @@ def main(argv: list[str] | None = None) -> int:
                 from .similarity import SimilarityAnalyzer
 
                 registry.register("similarity", SimilarityAnalyzer)
-            selected = args.analyzers or list(registry.names())
+            selected = args.analyzers or [
+                n
+                for n in registry.names()
+                if not args.plugins or n not in ("broken", "offline")
+            ]
             for name in selected:
                 registry.create(name)
         with JsonlSource(args.file) as source:

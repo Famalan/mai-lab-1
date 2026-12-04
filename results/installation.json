@@ -1,1 +1,1 @@
-{"installed": true, "version": "1.0.0", "plugins": ["ai-declaration"]}
+{"installed": true, "version": "1.0.0", "plugins": ["ai-declaration", "broken", "offline"]}

@@ -28,6 +28,7 @@ class AnalysisJob:
     started_at: str | None = None
     finished_at: str | None = None
     error_code: str | None = None
+    retries: int = 0
 
 
 class QueueFull(DomainError):

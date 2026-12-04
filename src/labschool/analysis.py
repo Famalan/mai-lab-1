@@ -4,7 +4,7 @@ from datetime import datetime
 from typing import NoReturn
 
 from .contracts import AnalysisContext, SubmissionLookup
-from .errors import AnalysisError, SchemaError
+from .errors import AnalysisError, SchemaError, TransientError
 from .models import AnalysisReport, Assignment, Evidence, RubricFeedback, Submission
 from .registry import AnalyzerRegistry
 
@@ -137,7 +137,7 @@ class AnalysisService:
             ):
                 raise AnalysisError(analyzer_id, "Версия или имя не совпадает")
             return report
-        except AnalysisError:
+        except (AnalysisError, TransientError):
             raise
         except Exception as exc:
             raise AnalysisError(

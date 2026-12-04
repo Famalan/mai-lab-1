@@ -1,5 +1,6 @@
 import argparse
 import asyncio
+import os
 from dataclasses import asdict
 from pathlib import Path
 
@@ -9,6 +10,7 @@ from .intake import IntakeService
 from .jobs import AnalysisJob, Runner
 from .models import AnalysisReport
 from .parser import parse_assignments
+from .reliability import retry
 from .sources import JsonlSource
 from .storage import Database
 from .worker import compute, registry
@@ -20,10 +22,12 @@ def configure(
     analyzer.add_argument("--db", type=Path)
     analyzer.add_argument("--key")
     analyzer.add_argument("--timeout", type=float, default=10)
+    analyzer.add_argument("--max-attempts", type=int, choices=range(1, 11), default=3)
+    analyzer.add_argument("--crash", choices=["before", "after"])
     submit = commands.add_parser("submit")
     submit.add_argument("file", type=Path)
     submit.add_argument("--assignments", type=Path, required=True)
-    for name in ("report", "status", "recover", "submit"):
+    for name in ("report", "status", "recover", "submit", "diagnostics"):
         cmd = submit if name == "submit" else commands.add_parser(name)
         cmd.add_argument("--db", type=Path, required=True)
         if name in ("report", "status"):
@@ -32,6 +36,8 @@ def configure(
 
 def execute(args: argparse.Namespace) -> tuple[dict, int]:
     with Database(args.db) as db:
+        if args.command == "diagnostics":
+            return db.diagnostics(), 0
         if args.command == "status":
             return asdict(db.job(args.job_id)), 0
         if args.command == "report":
@@ -67,7 +73,17 @@ def execute(args: argparse.Namespace) -> tuple[dict, int]:
             async def operation(job: AnalysisJob) -> AnalysisReport:
                 return await compute(db.all(), a, job, args.plugins)
 
-            runner = Runner(operation, timeout=args.timeout, notify=db.save)
+            async def guarded(job: AnalysisJob) -> AnalysisReport | None:
+                return await retry(job, operation, db.retry_event, args.max_attempts)
+
+            def persist(job: AnalysisJob, report: AnalysisReport | None) -> None:
+                if job.status == "succeeded" and args.crash == "before":
+                    os._exit(81)
+                db.save(job, report)
+                if job.status == "succeeded" and args.crash == "after":
+                    os._exit(82)
+
+            runner = Runner(guarded, timeout=args.timeout, notify=persist)
             runner.submit(j)
             asyncio.run(runner.run())
         return asdict(j), int(j.status != "succeeded")

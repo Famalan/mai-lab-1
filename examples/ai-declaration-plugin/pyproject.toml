@@ -10,6 +10,8 @@ dependencies = ["labschool-core==1.0.0"]
 
 [project.entry-points."labschool.analyzers"]
 ai-declaration = "ai_declaration_plugin:AIDeclarationAnalyzer"
+broken = "ai_declaration_plugin:BrokenAnalyzer"
+offline = "ai_declaration_plugin:UnavailableAnalyzer"
 
 [tool.setuptools.packages.find]
 where = ["src"]

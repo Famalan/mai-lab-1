@@ -27,3 +27,25 @@ class AIDeclarationAnalyzer:
             review_required=declaration.used and not declaration.verified_by_student,
             metrics=(("declaration_valid", int(valid)),),
         )
+
+
+class BrokenAnalyzer:
+    analyzer_id = "broken"
+    analyzer_version = "1.0"
+
+    def analyze(
+        self, submission: Submission, context: AnalysisContext
+    ) -> AnalysisReport:
+        raise ValueError("fault demonstration")
+
+
+class UnavailableAnalyzer:
+    analyzer_id = "offline"
+    analyzer_version = "1.0"
+
+    def analyze(
+        self, submission: Submission, context: AnalysisContext
+    ) -> AnalysisReport:
+        from labschool.errors import TransientError
+
+        raise TransientError()

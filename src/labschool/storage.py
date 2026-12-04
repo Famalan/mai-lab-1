@@ -1,7 +1,7 @@
 import json
 import sqlite3
 from contextlib import contextmanager
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 from typing import Iterator, Self
 
@@ -210,3 +210,49 @@ class Database:
                 self.save(j)
                 fixed.append(j.job_id)
         return fixed
+
+    def retry_event(self, j: AnalysisJob) -> None:
+        try:
+            with self.write():
+                old = self.job(j.job_id)
+                if old.status != "running" or old.attempt_no + 1 != j.attempt_no:
+                    raise SchemaError("status", "Попытка устарела")
+                self._record(replace(j, error_code="unavailable"))
+        except (sqlite3.Error, OSError) as exc:
+            raise DomainError(
+                "storage_error", "job_id", "Не удалось записать повторную попытку"
+            ) from exc
+
+    def diagnostics(self) -> dict:
+        from collections import Counter
+        from datetime import datetime
+
+        events = []
+        for row in self.db.execute("SELECT payload FROM events ORDER BY seq"):
+            event = json.loads(row[0])
+            elapsed = (
+                (
+                    datetime.fromisoformat(event["finished_at"])
+                    - datetime.fromisoformat(event["started_at"] or event["created_at"])
+                ).total_seconds()
+                if event["finished_at"]
+                else 0
+            )
+            events.append(
+                dict(
+                    correlation_id=event["job_id"],
+                    job_id=event["job_id"],
+                    attempt_no=event["attempt_no"],
+                    status=event["status"],
+                    duration_ms=round(elapsed * 1000, 3),
+                    error_code=event["error_code"],
+                    analyzer_version=event["analyzer_version"],
+                )
+            )
+        jobs = self.jobs()
+        return dict(
+            statuses=dict(Counter(j.status for j in jobs)),
+            retries=sum(j.retries for j in jobs),
+            duration_ms=sum(r["duration_ms"] for r in events),
+            events=events,
+        )

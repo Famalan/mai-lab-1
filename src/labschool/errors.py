@@ -42,3 +42,8 @@ class AnalysisError(DomainError):
 class ConfigurationError(DomainError):
     def __init__(self, field: str, message: str) -> None:
         super().__init__("configuration_error", field, message)
+
+
+class TransientError(DomainError):
+    def __init__(self) -> None:
+        super().__init__("unavailable", "dependency", "Временная недоступность")
