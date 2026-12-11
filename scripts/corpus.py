@@ -60,7 +60,7 @@ def main() -> None:
     for i, (name, expr, body) in enumerate(recipes):
         split = "tune" if i < 3 else "eval"
 
-        def add(kind: str, content: str) -> str:
+        def add(kind: str, content: str, name: str = name, split: str = split) -> str:
             sid = name + "-" + kind
             rows.append(
                 dict(

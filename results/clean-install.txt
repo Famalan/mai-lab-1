@@ -1,0 +1,31 @@
+Processing dist/labschool_ai_declaration-1.0.0-py3-none-any.whl
+Processing dist/labschool_core-1.0.0-py3-none-any.whl
+Installing collected packages: labschool-core, labschool-ai-declaration
+
+Successfully installed labschool-ai-declaration-1.0.0 labschool-core-1.0.0
+No broken requirements found.
+3.12.16 (main, Oct 26 2026, 13:59:40) [Clang 23.1.3 ]
+----------------------------------------------------------------------
+Ran 78 tests in 3.392s
+
+OK
+{
+  "accepted": [
+    "sub-001",
+    "sub-002",
+    "sub-003",
+    "sub-004",
+    "sub-005",
+    "sub-006",
+    "sub-007",
+    "sub-008",
+    "sub-009",
+    "sub-010",
+    "sub-011",
+    "sub-012"
+  ],
+  "duplicate": [],
+  "errors": []
+}
+{'failed': 3, 'succeeded': 1}
+['needs_clarification', 'no_issue']

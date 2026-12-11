@@ -12,7 +12,11 @@ from .sources import JsonlSource
 
 
 def _print(value: object) -> None:
-    print(json.dumps(value, ensure_ascii=True, indent=2))
+    print(
+        json.dumps(value, ensure_ascii=False, indent=2)
+        .encode("utf-8", "backslashreplace")
+        .decode()
+    )
 
 
 def main(argv: list[str] | None = None) -> int:

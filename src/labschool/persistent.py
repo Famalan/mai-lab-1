@@ -5,6 +5,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from .contracts import AnalysisContext
+from .decisions import OUTCOMES, decide, history
 from .errors import SchemaError
 from .intake import IntakeService
 from .jobs import AnalysisJob, Runner
@@ -27,6 +28,16 @@ def configure(
     submit = commands.add_parser("submit")
     submit.add_argument("file", type=Path)
     submit.add_argument("--assignments", type=Path, required=True)
+    for action in ("decide", "history", "feedback"):
+        cmd = commands.add_parser(action)
+        cmd.add_argument("--db", type=Path, required=True)
+        cmd.add_argument("job_id")
+        if action == "decide":
+            cmd.add_argument("--teacher", required=True)
+            cmd.add_argument("--outcome", choices=OUTCOMES, required=True)
+            cmd.add_argument("--rationale", default="")
+        if action == "feedback":
+            cmd.add_argument("--student", required=True)
     for name in ("report", "status", "recover", "submit", "diagnostics"):
         cmd = submit if name == "submit" else commands.add_parser(name)
         cmd.add_argument("--db", type=Path, required=True)
@@ -36,6 +47,12 @@ def configure(
 
 def execute(args: argparse.Namespace) -> tuple[dict, int]:
     with Database(args.db) as db:
+        if args.command == "decide":
+            return decide(
+                db, args.job_id, args.teacher, args.outcome, args.rationale
+            ), 0
+        if args.command in ("history", "feedback"):
+            return history(db, args.job_id, getattr(args, "student", None)), 0
         if args.command == "diagnostics":
             return db.diagnostics(), 0
         if args.command == "status":

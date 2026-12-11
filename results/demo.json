@@ -1,0 +1,244 @@
+{
+  "submission": {
+    "accepted": [
+      "demo-001",
+      "demo-002"
+    ],
+    "duplicate": [
+      "demo-001"
+    ],
+    "errors": []
+  },
+  "teacher": {
+    "report": {
+      "submission_id": "demo-002",
+      "analyzer_id": "ai-declaration",
+      "analyzer_version": "1.0.0",
+      "rubric_feedback": [
+        {
+          "criterion": "ai_declaration",
+          "message": "AI-декларация заполнена корректно.",
+          "score": null
+        }
+      ],
+      "evidence": [],
+      "similarity": null,
+      "score": null,
+      "metrics": {
+        "declaration_valid": 1
+      },
+      "schema_version": "1.0",
+      "submission_hash": "eb538bd5fb5147a0f4b57f1e2e4b1708c7ea83578c2e44bb9d08ea175ee468d5",
+      "config_hash": "c9959188bd1def15588f4a8e91a7d01fef89382537e8e01ec11c43e7cc412ddb",
+      "review_required": true,
+      "report_id": "fa1e81a1-e16b-4dbc-af3d-1ff72d0b0a90",
+      "created_at": "2026-12-11T21:41:47.165764+00:00",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "AI-декларация заполнена корректно."
+        }
+      ]
+    },
+    "decisions": [
+      {
+        "report_id": "fa1e81a1-e16b-4dbc-af3d-1ff72d0b0a90",
+        "teacher_id": "teacher-demo",
+        "outcome": "needs_clarification",
+        "rationale": "Поясните, как проверен предложенный каркас.",
+        "decision_id": "84495ad7-48d1-4e26-a0f3-6db08e3479b0",
+        "created_at": "2026-12-11T21:41:48.170402+00:00"
+      },
+      {
+        "report_id": "fa1e81a1-e16b-4dbc-af3d-1ff72d0b0a90",
+        "teacher_id": "teacher-demo",
+        "outcome": "no_issue",
+        "rationale": "Учебная защита пройдена.",
+        "decision_id": "665c8bbf-71ec-45b4-93a4-0d0bb0fd1b6b",
+        "created_at": "2026-12-11T21:41:48.248211+00:00"
+      }
+    ]
+  },
+  "student": {
+    "report": {
+      "submission_id": "demo-002",
+      "analyzer_id": "ai-declaration",
+      "analyzer_version": "1.0.0",
+      "rubric_feedback": [
+        {
+          "criterion": "ai_declaration",
+          "message": "AI-декларация заполнена корректно.",
+          "score": null
+        }
+      ],
+      "evidence": [],
+      "similarity": null,
+      "score": null,
+      "metrics": {
+        "declaration_valid": 1
+      },
+      "schema_version": "1.0",
+      "submission_hash": "eb538bd5fb5147a0f4b57f1e2e4b1708c7ea83578c2e44bb9d08ea175ee468d5",
+      "config_hash": "c9959188bd1def15588f4a8e91a7d01fef89382537e8e01ec11c43e7cc412ddb",
+      "review_required": true,
+      "report_id": "fa1e81a1-e16b-4dbc-af3d-1ff72d0b0a90",
+      "created_at": "2026-12-11T21:41:47.165764+00:00",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "AI-декларация заполнена корректно."
+        }
+      ]
+    },
+    "decisions": [
+      {
+        "outcome": "needs_clarification",
+        "created_at": "2026-12-11T21:41:48.170402+00:00"
+      },
+      {
+        "outcome": "no_issue",
+        "created_at": "2026-12-11T21:41:48.248211+00:00"
+      }
+    ]
+  },
+  "diagnostics": {
+    "statuses": {
+      "failed": 3,
+      "succeeded": 1
+    },
+    "retries": 2,
+    "duration_ms": 647.311,
+    "events": [
+      {
+        "correlation_id": "a7ce2116-cefe-4be4-a767-d1bb08f86019",
+        "job_id": "a7ce2116-cefe-4be4-a767-d1bb08f86019",
+        "attempt_no": 1,
+        "status": "queued",
+        "duration_ms": 0,
+        "error_code": null,
+        "analyzer_version": "1.0.0"
+      },
+      {
+        "correlation_id": "a7ce2116-cefe-4be4-a767-d1bb08f86019",
+        "job_id": "a7ce2116-cefe-4be4-a767-d1bb08f86019",
+        "attempt_no": 1,
+        "status": "running",
+        "duration_ms": 0,
+        "error_code": null,
+        "analyzer_version": "1.0.0"
+      },
+      {
+        "correlation_id": "a7ce2116-cefe-4be4-a767-d1bb08f86019",
+        "job_id": "a7ce2116-cefe-4be4-a767-d1bb08f86019",
+        "attempt_no": 1,
+        "status": "failed",
+        "duration_ms": 108.946,
+        "error_code": "interrupted",
+        "analyzer_version": "1.0.0"
+      },
+      {
+        "correlation_id": "aa8edfc7-8784-4bec-9164-1e2c6b72a4c5",
+        "job_id": "aa8edfc7-8784-4bec-9164-1e2c6b72a4c5",
+        "attempt_no": 2,
+        "status": "queued",
+        "duration_ms": 0,
+        "error_code": null,
+        "analyzer_version": "1.0.0"
+      },
+      {
+        "correlation_id": "aa8edfc7-8784-4bec-9164-1e2c6b72a4c5",
+        "job_id": "aa8edfc7-8784-4bec-9164-1e2c6b72a4c5",
+        "attempt_no": 2,
+        "status": "running",
+        "duration_ms": 0,
+        "error_code": null,
+        "analyzer_version": "1.0.0"
+      },
+      {
+        "correlation_id": "aa8edfc7-8784-4bec-9164-1e2c6b72a4c5",
+        "job_id": "aa8edfc7-8784-4bec-9164-1e2c6b72a4c5",
+        "attempt_no": 2,
+        "status": "succeeded",
+        "duration_ms": 60.978,
+        "error_code": null,
+        "analyzer_version": "1.0.0"
+      },
+      {
+        "correlation_id": "9caa0f4c-48c4-4f9e-b09a-c905e4b3f819",
+        "job_id": "9caa0f4c-48c4-4f9e-b09a-c905e4b3f819",
+        "attempt_no": 1,
+        "status": "queued",
+        "duration_ms": 0,
+        "error_code": null,
+        "analyzer_version": "1.0"
+      },
+      {
+        "correlation_id": "9caa0f4c-48c4-4f9e-b09a-c905e4b3f819",
+        "job_id": "9caa0f4c-48c4-4f9e-b09a-c905e4b3f819",
+        "attempt_no": 1,
+        "status": "running",
+        "duration_ms": 0,
+        "error_code": null,
+        "analyzer_version": "1.0"
+      },
+      {
+        "correlation_id": "9caa0f4c-48c4-4f9e-b09a-c905e4b3f819",
+        "job_id": "9caa0f4c-48c4-4f9e-b09a-c905e4b3f819",
+        "attempt_no": 1,
+        "status": "failed",
+        "duration_ms": 51.281,
+        "error_code": "analyzer_error",
+        "analyzer_version": "1.0"
+      },
+      {
+        "correlation_id": "0591a8de-2629-4e27-aea2-f57288af5014",
+        "job_id": "0591a8de-2629-4e27-aea2-f57288af5014",
+        "attempt_no": 1,
+        "status": "queued",
+        "duration_ms": 0,
+        "error_code": null,
+        "analyzer_version": "1.0"
+      },
+      {
+        "correlation_id": "0591a8de-2629-4e27-aea2-f57288af5014",
+        "job_id": "0591a8de-2629-4e27-aea2-f57288af5014",
+        "attempt_no": 1,
+        "status": "running",
+        "duration_ms": 0,
+        "error_code": null,
+        "analyzer_version": "1.0"
+      },
+      {
+        "correlation_id": "0591a8de-2629-4e27-aea2-f57288af5014",
+        "job_id": "0591a8de-2629-4e27-aea2-f57288af5014",
+        "attempt_no": 2,
+        "status": "running",
+        "duration_ms": 0,
+        "error_code": "unavailable",
+        "analyzer_version": "1.0"
+      },
+      {
+        "correlation_id": "0591a8de-2629-4e27-aea2-f57288af5014",
+        "job_id": "0591a8de-2629-4e27-aea2-f57288af5014",
+        "attempt_no": 3,
+        "status": "running",
+        "duration_ms": 0,
+        "error_code": "unavailable",
+        "analyzer_version": "1.0"
+      },
+      {
+        "correlation_id": "0591a8de-2629-4e27-aea2-f57288af5014",
+        "job_id": "0591a8de-2629-4e27-aea2-f57288af5014",
+        "attempt_no": 3,
+        "status": "failed",
+        "duration_ms": 426.106,
+        "error_code": "unavailable",
+        "analyzer_version": "1.0"
+      }
+    ]
+  }
+}

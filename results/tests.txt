@@ -1,4 +1,5 @@
 test_analysis_uses_each_unique_submission_once (tests.test_cli.CliTests.test_analysis_uses_each_unique_submission_once) ... ok
+test_bad_key_continues (tests.test_cli.CliTests.test_bad_key_continues) ... ok
 test_batch_exit_code (tests.test_cli.CliTests.test_batch_exit_code) ... ok
 test_cli_continues_after_analyzer_error (tests.test_cli.CliTests.test_cli_continues_after_analyzer_error) ... ok
 test_conflict_and_bad_rows_are_visible (tests.test_cli.CliTests.test_conflict_and_bad_rows_are_visible) ... ok
@@ -22,6 +23,8 @@ test_common_source_closes_on_error_and_early_break (tests.test_contracts.SourceC
 test_memory_source_snapshots_input (tests.test_contracts.SourceContractTests.test_memory_source_snapshots_input) ... ok
 test_same_analysis_pipeline_for_both_sources (tests.test_contracts.SourceContractTests.test_same_analysis_pipeline_for_both_sources) ... ok
 test_sources_require_context_manager (tests.test_contracts.SourceContractTests.test_sources_require_context_manager) ... ok
+test_history (tests.test_decisions.Decisions.test_history) ... ok
+test_policy (tests.test_decisions.Decisions.test_policy) ... ok
 test_configuration_errors (tests.test_extensions.ExtensionTests.test_configuration_errors) ... ok
 test_entry_point_loads_external_factory (tests.test_extensions.ExtensionTests.test_entry_point_loads_external_factory) ... ok
 test_plugin_load_failure (tests.test_extensions.ExtensionTests.test_plugin_load_failure) ... ok
@@ -75,6 +78,6 @@ test_report_binding_and_private_key (tests.test_storage.Storage.test_report_bind
 test_rollback (tests.test_storage.Storage.test_rollback) ... ok
 
 ----------------------------------------------------------------------
-Ran 75 tests in 2.401s
+Ran 78 tests in 2.737s
 
 OK

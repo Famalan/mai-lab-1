@@ -15,7 +15,7 @@
       "rubric_feedback": [
         {
           "criterion": "ai_declaration",
-          "message": "AI-\u0434\u0435\u043a\u043b\u0430\u0440\u0430\u0446\u0438\u044f \u0437\u0430\u043f\u043e\u043b\u043d\u0435\u043d\u0430 \u043a\u043e\u0440\u0440\u0435\u043a\u0442\u043d\u043e.",
+          "message": "AI-декларация заполнена корректно.",
           "score": null
         }
       ],
@@ -29,14 +29,14 @@
       "submission_hash": "28ac35174a4f077f2bb1c930e783db9adbdce9ea0cdc364b54b2630965179136",
       "config_hash": "c9959188bd1def15588f4a8e91a7d01fef89382537e8e01ec11c43e7cc412ddb",
       "review_required": false,
-      "report_id": "5f384554-968c-4c7c-b75b-c6dfc5ade351",
-      "created_at": "2026-12-11T21:41:36.911374+00:00",
+      "report_id": "9b1d9bfd-99d7-4a82-ba71-6a4517483580",
+      "created_at": "2026-12-11T21:41:45.757624+00:00",
       "findings": [
         {
           "kind": "rubric_feedback",
           "score": null,
           "evidence": [],
-          "explanation": "AI-\u0434\u0435\u043a\u043b\u0430\u0440\u0430\u0446\u0438\u044f \u0437\u0430\u043f\u043e\u043b\u043d\u0435\u043d\u0430 \u043a\u043e\u0440\u0440\u0435\u043a\u0442\u043d\u043e."
+          "explanation": "AI-декларация заполнена корректно."
         }
       ]
     },
@@ -47,7 +47,7 @@
       "rubric_feedback": [
         {
           "criterion": "ai_declaration",
-          "message": "AI-\u0434\u0435\u043a\u043b\u0430\u0440\u0430\u0446\u0438\u044f \u0437\u0430\u043f\u043e\u043b\u043d\u0435\u043d\u0430 \u043a\u043e\u0440\u0440\u0435\u043a\u0442\u043d\u043e.",
+          "message": "AI-декларация заполнена корректно.",
           "score": null
         }
       ],
@@ -61,14 +61,14 @@
       "submission_hash": "eb538bd5fb5147a0f4b57f1e2e4b1708c7ea83578c2e44bb9d08ea175ee468d5",
       "config_hash": "c9959188bd1def15588f4a8e91a7d01fef89382537e8e01ec11c43e7cc412ddb",
       "review_required": true,
-      "report_id": "46637449-2773-43bb-8143-430770c4619f",
-      "created_at": "2026-12-11T21:41:36.911918+00:00",
+      "report_id": "ffc791f3-5a7f-44eb-b35f-17dd2f72fe17",
+      "created_at": "2026-12-11T21:41:45.757813+00:00",
       "findings": [
         {
           "kind": "rubric_feedback",
           "score": null,
           "evidence": [],
-          "explanation": "AI-\u0434\u0435\u043a\u043b\u0430\u0440\u0430\u0446\u0438\u044f \u0437\u0430\u043f\u043e\u043b\u043d\u0435\u043d\u0430 \u043a\u043e\u0440\u0440\u0435\u043a\u0442\u043d\u043e."
+          "explanation": "AI-декларация заполнена корректно."
         }
       ]
     }

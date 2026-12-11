@@ -20,6 +20,7 @@ class Database:
         CREATE TABLE IF NOT EXISTS submissions(id TEXT PRIMARY KEY,payload TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, key TEXT UNIQUE NOT NULL, sid TEXT REFERENCES submissions(id), payload TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS reports(job TEXT PRIMARY KEY REFERENCES jobs(id),id TEXT UNIQUE NOT NULL,payload TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS decisions(id TEXT PRIMARY KEY,report TEXT REFERENCES reports(id),payload TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY,job TEXT REFERENCES jobs(id),payload TEXT NOT NULL);
         """)
 

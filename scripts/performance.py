@@ -41,6 +41,7 @@ def main() -> None:
         runs=[],
     )
     for fn, pool in [(io_task, ThreadPoolExecutor), (cpu_task, ProcessPoolExecutor)]:
+        reference = []
         work = [(fn, row) for row in rows]
         for cls in (None, pool):
             times = []

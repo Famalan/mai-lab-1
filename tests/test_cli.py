@@ -120,6 +120,19 @@ class CliTests(unittest.TestCase):
         self.assertEqual(len(report["errors"]), 2)
         self.assertTrue(all(e["code"] == "analyzer_error" for e in report["errors"]))
 
+    def test_bad_key_continues(self) -> None:
+        with TemporaryDirectory() as directory:
+            p = Path(directory) / "input.jsonl"
+            p.write_bytes(
+                b'{"\\ud800":0}\n' + (ROOT / "data/submissions.jsonl").read_bytes()
+            )
+            code, report = self.call_cli(
+                "import", str(p), "--assignments", str(ROOT / "data/assignments.json")
+            )
+            self.assertEqual(code, 1)
+            self.assertEqual(report["errors"][0]["line"], 1)
+            self.assertEqual(report["accepted"], ["demo-001", "demo-002"])
+
     def test_batch_exit_code(self) -> None:
         code, r = self.call_cli(
             "batch",

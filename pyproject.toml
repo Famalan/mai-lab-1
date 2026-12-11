@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "labschool-core"
 version = "1.0.0"
-description = "ЛР 1: приём работ и расширяемые анализаторы"
+description = "Учебная система приёма и анализа работ, ЛР 1–4"
 requires-python = ">=3.11"
 dependencies = []
 

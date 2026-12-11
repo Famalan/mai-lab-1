@@ -1,6 +1,8 @@
 from collections.abc import Iterable, Iterator
+from contextlib import nullcontext
 from copy import deepcopy
 from dataclasses import dataclass
+from io import StringIO
 from pathlib import Path
 from types import TracebackType
 from typing import BinaryIO, Protocol, Self
@@ -86,10 +88,6 @@ class InMemorySource:
             if self.closed:
                 raise RuntimeError("Источник уже закрыт")
             yield SourceRecord(line, deepcopy(payload))
-
-
-from contextlib import nullcontext
-from io import StringIO
 
 
 class StringSource:
